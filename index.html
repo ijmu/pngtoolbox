@@ -28,7 +28,8 @@
     <meta name="twitter:title" content="WebP to PNG &amp; JPG Converter — Free &amp; Private | PNGToolbox" />
     <meta name="twitter:description" content="Batch-convert WebP images to PNG, JPG, or WebP with ZIP download, adjustable quality, and optional resizing — privately, in your browser. No upload, no account." />
     <meta name="twitter:image" content="https://www.pngtoolbox.com/og-image.png" />
-<script
+<!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
+    <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002"
       crossorigin="anonymous"
@@ -38,7 +39,7 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <link rel="stylesheet" href="./homepage.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based WebP converter with PNG, JPG, and WebP output, batch ZIP export, optional resizing, adjustable quality, and local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["WebP to PNG conversion", "WebP to JPG conversion", "WebP re-encoding", "Adjustable output quality", "Batch conversion with ZIP download", "Transparency preservation", "Optional output resizing", "Measured conversion report", "Local browser processing", "No account required"], "dateModified": "2026-10-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based WebP converter with PNG, JPG, and WebP output, batch ZIP export, optional resizing, adjustable quality, and local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["WebP to PNG conversion", "WebP to JPG conversion", "WebP re-encoding", "Adjustable output quality", "Batch conversion with ZIP download", "Transparency preservation", "Optional output resizing", "Measured conversion report", "Local browser processing", "No account required"], "dateModified": "2026-12-08"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my WebP files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding, conversion, measurement, and ZIP packaging run locally in your browser. Your image files are not sent to a PNGToolbox server."}},{"@type":"Question","name":"Does PNG output keep transparency?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the WebP source has transparent pixels, PNG output preserves them. JPG output replaces transparent pixels with the background color you choose."}},{"@type":"Question","name":"Why can PNG output be larger than WebP?","acceptedAnswer":{"@type":"Answer","text":"PNG uses lossless compression, while WebP can use stronger lossy or lossless compression. The converter shows the actual size of every result."}},{"@type":"Question","name":"What are the WebP and file-size limits?","acceptedAnswer":{"@type":"Answer","text":"The converter is designed for still WebP images. Animated files may expose only one frame, each input is limited to 20 MB, and very large batches depend on available device memory."}}]}
@@ -151,6 +152,31 @@
       <section class="hp-section hp-section-compact" aria-label="Privacy and format guidance">
         <div class="hp-section-inner">
           <div class="trust-strip"><strong>Your files stay on this device.</strong><span>PNG preserves transparency.</span><span>JPG uses a chosen background; WebP is intended for modern web delivery.</span></div>
+        </div>
+      </section>
+
+      <section class="hp-section" aria-labelledby="how-title">
+        <div class="hp-section-inner">
+          <div class="section-head compact-head"><p class="eyebrow">How it works</p><h2 id="how-title">Local processing, measured output</h2></div>
+          <p>Most online converters upload your file to a server, convert it there, and send it back. PNGToolbox takes the opposite route: the converter on this page is a small program that runs entirely inside your browser tab. When you choose a WebP file, the browser's own image decoder reads the real pixels and dimensions — the filename is never trusted as evidence. The image is drawn onto a canvas at the size you requested (or its original size), encoded as PNG, JPG, or WebP, and the resulting file is measured byte for byte. The size in the report is the size of the actual file you download, not an estimate.</p>
+          <p>That design has three practical consequences. First, privacy: there is no upload step, so product photos, screenshots, and documents never leave your device, and the tools keep working on a plane or a restricted network once the page has loaded. Second, honesty: because every output is measured after encoding, you see exactly what a conversion costs — including the cases where PNG output is several times larger than the WebP you started with. Third, limits are your device's limits: batches are processed one file at a time so memory stays flat, each input may be up to 20 MB and 12,000 pixels on an edge, and very large queues simply take longer on low-memory phones.</p>
+          <figure>
+            <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps: decode the WebP, draw it to a canvas, encode the output format, and measure the resulting bytes" />
+            <figcaption>Decode, draw, encode, measure — all four steps run locally in this tab.</figcaption>
+          </figure>
+          <p>The same local pipeline powers every tool on the site: <a href="./png-to-jpg.html">PNG to JPG</a> with a chosen matte colour, <a href="./png-to-webp.html">PNG to WebP</a> for web delivery, <a href="./png-white-background.html">white-background flattening</a> for marketplace listings, and the <a href="./how-to-make-png-background-transparent.html">solid-background remover</a> that turns white product photos into transparent PNGs. Each tool reports its own measured result — output dimensions, output bytes, and for the background tools the share of pixels that became fully transparent — so you can verify the file before it goes anywhere important.</p>
+        </div>
+      </section>
+
+      <section class="hp-section hp-section-alt" aria-labelledby="measured-title">
+        <div class="hp-section-inner">
+          <div class="section-head compact-head"><p class="eyebrow">Measured, not promised</p><h2 id="measured-title">What conversion actually costs</h2></div>
+          <p>We publish the measurements behind our advice. In October 2026 we encoded a six-image corpus — a photo, a screenshot, a logo, flat art, a product cutout, and a gradient — as PNG, JPG (quality 85), and WebP (quality 80), and recorded every output size. The pattern is consistent: PNG is the compatibility and transparency choice, and it is rarely the small one. The photo grew from 54.5 KB as WebP to 1,106.8 KB as PNG (18.2× the WebP source), while JPG at quality 85 landed at 140.3 KB. The product cutout is the opposite lesson: PNG kept all 1,056,057 transparent pixels exactly, which JPG cannot do at any quality.</p>
+          <figure>
+            <img src="./assets/chart-format-sizes.svg" width="760" height="340" alt="Bar chart of measured output sizes for six test images encoded as PNG, JPG quality 85, and WebP quality 80" />
+            <figcaption>Measured output sizes from our benchmark corpus (22 October 2026). Full data, CSVs, and reproduction scripts are on the <a href="./benchmark-2026.html">benchmark page</a>.</figcaption>
+          </figure>
+          <p>Two rules follow from the data. Convert to PNG when the file carries text, line art, screenshots, or transparency — the lossless cost buys exact pixels and universal compatibility. Convert to JPG when the batch is photographic and a destination enforces a size limit; quality 80–85 is the band where our SSIM measurements flatten (0.889 at q80, 0.892 at q85, 0.893 at q90 on the photo), so bytes spent above it buy almost nothing the eye can see. The guides below go deeper: <a href="./png-compression-guide.html">how PNG compression works</a>, <a href="./webp-vs-png.html">WebP vs PNG</a>, and <a href="./alpha-transparency-guide.html">alpha channels and edge halos</a>.</p>
         </div>
       </section>
 

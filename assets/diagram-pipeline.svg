@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" font-family="system-ui,sans-serif">
+<rect width="760" height="190" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="700" fill="#1b1b1f">How a conversion runs on this page</text>
+<g font-size="12.5" fill="#1b1b1f">
+<rect x="16" y="60" width="150" height="80" rx="10" fill="#eef2ff" stroke="#2563eb"/>
+<text x="91" y="92" text-anchor="middle" font-weight="700">1 · Decode</text>
+<text x="91" y="112" text-anchor="middle" font-size="11">Browser reads the</text>
+<text x="91" y="127" text-anchor="middle" font-size="11">real pixels &amp; size</text>
+<path d="M170 100 h34" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="208" y="60" width="150" height="80" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+<text x="283" y="92" text-anchor="middle" font-weight="700">2 · Draw</text>
+<text x="283" y="112" text-anchor="middle" font-size="11">Canvas at the size</text>
+<text x="283" y="127" text-anchor="middle" font-size="11">you requested</text>
+<path d="M362 100 h34" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="60" width="150" height="80" rx="10" fill="#fff7ed" stroke="#f59e0b"/>
+<text x="475" y="92" text-anchor="middle" font-weight="700">3 · Encode</text>
+<text x="475" y="112" text-anchor="middle" font-size="11">PNG, JPG or WebP</text>
+<text x="475" y="127" text-anchor="middle" font-size="11">blob is produced</text>
+<path d="M554 100 h34" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="592" y="60" width="152" height="80" rx="10" fill="#fdf2f8" stroke="#db2777"/>
+<text x="668" y="92" text-anchor="middle" font-weight="700">4 · Measure</text>
+<text x="668" y="112" text-anchor="middle" font-size="11">Report shows the</text>
+<text x="668" y="127" text-anchor="middle" font-size="11">actual output bytes</text>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#555"/></marker></defs>
+<text x="16" y="172" font-size="11" fill="#777">Every step runs in your browser tab. No file is uploaded at any stage.</text>
+</svg>

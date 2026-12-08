@@ -22,13 +22,14 @@
     <link rel="canonical" href="https://www.pngtoolbox.com/how-to-make-png-background-transparent.html" />
     <link rel="alternate" hreflang="en" href="https://www.pngtoolbox.com/how-to-make-png-background-transparent.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/how-to-make-png-background-transparent.html" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-png.css" />
     <link rel="stylesheet" href="./transparent-tool.css" />
 <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "Solid Background to Transparent PNG Tool", "url": "https://www.pngtoolbox.com/how-to-make-png-background-transparent.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["White and solid-color background cleanup", "Edge-connected or global color removal", "Tolerance and feather controls", "Transparent pixel measurement", "Local browser processing"], "dateModified": "2026-10-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "Solid Background to Transparent PNG Tool", "url": "https://www.pngtoolbox.com/how-to-make-png-background-transparent.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["White and solid-color background cleanup", "Edge-connected or global color removal", "Tolerance and feather controls", "Transparent pixel measurement", "Local browser processing"], "dateModified": "2026-12-08"}
     </script>
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -50,7 +51,7 @@
         <div>
           <p class="eyebrow">Solid-background cleanup</p>
           <h1 id="page-title">Make a PNG background transparent.</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 8 December 2026</p>
           <p class="transparent-intro-copy">Remove a white or solid-color background from a JPG, PNG, or WebP image. Sample the background, adjust tolerance and feathering, then download a measured transparent PNG.</p>
         </div>
         <div class="scope-note">
@@ -124,6 +125,20 @@
             <p>Color matching cannot understand people, products, or depth. Complex backgrounds, hair, reflections, glass, and heavy shadows require a subject-aware editor. PNGToolbox states this limit because a clean result matters more than an automatic-looking one.</p>
           </section>
           <section>
+            <h2>What the numbers on the result mean</h2>
+            <p>After processing, the tool reports two measured values: the share of pixels that are fully transparent (alpha 0) and the byte size of the PNG it produced. Both come from the actual output buffer, not from the settings you chose. The transparent share tells you whether the background really left: a white-background product photo typically lands between 40% and 85% fully transparent, depending on how much of the frame the subject fills. A result under 5% usually means the sampled colour or tolerance missed the background; a result above 95% usually means the subject was eaten too.</p>
+            <p>Alpha is preserved exactly through PNG export. In our benchmark corpus, the product-cutout test image (1400×1400) contained 1,056,057 fully transparent pixels — 53.9% of the frame — and the PNG output kept every one of them at alpha 0, while the logo test image kept its 229,211 transparent pixels (35.8%). Feathering is the one deliberate exception: pixels inside the feather band are written with partial alpha so the edge blends into a new backdrop instead of showing a hard fringe. If you need a pixel-exact cutout for print or compositing, set feather to 0 and accept the harder edge.</p>
+          </section>
+          <section>
+            <h2>Tolerance and feathering, in practice</h2>
+            <p>Tolerance is a colour-distance budget around the sampled background colour. Studio product photos on seamless white usually clear at tolerance 20–40. Phone photos of the same setup need more, because the "white" background is really a gradient of off-whites with JPEG noise: 60–100 is typical, and sampling the darkest corner rather than the brightest centre gives the flood fill a better starting point. Scanned logos and flat graphics are the opposite case — the background is one exact colour, so tolerance 5–15 removes it without touching antialiased letter edges.</p>
+            <p>Feathering trades edge sharpness for blend quality. A feather of 10–25 hides the pale halo that appears when a cutout made on white is placed on a dark page, because the semi-transparent rim pixels carry a mix of subject and background colour. Push feather too far on fine detail — text, jewellery, mesh — and the detail itself turns translucent. The reliable sequence is: sample, edge-connected mode, raise tolerance until the background clears, then add feather only until the halo disappears on a dark preview. The checkerboard preview exists for exactly this check: if the edge looks clean on both the checkerboard and the original view, it will survive most backdrops.</p>
+            <figure>
+              <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram showing a subject on a solid background, the same subject with a transparent background over a checkerboard, and the cutout placed on a dark backdrop" />
+              <figcaption>Transparent pixels reveal whatever sits behind the image; partial-alpha edge pixels blend instead of fringing.</figcaption>
+            </figure>
+          </section>
+          <section>
             <h2>Transparent PNG questions</h2>
             <h3>How do I remove a white background from an image?</h3>
             <p>Choose the image, click a white background area to sample it, and start with edge-connected removal. Increase tolerance gradually until the outside background is transparent without erasing white details inside the subject.</p>
@@ -144,7 +159,7 @@
               <li>Check transparent percentage and size.</li>
               <li>Download the PNG.</li>
             </ol>
-            <p class="tested-note">Last browser test: August 8, 2026. See the <a href="./png-output-testing.html">PNG output testing method</a>.</p>
+            <p class="tested-note">Last browser test: 8 December 2026. See the <a href="./png-output-testing.html">PNG output testing method</a>.</p>
           </section>
           <section>
             <h2>Images that work best</h2>

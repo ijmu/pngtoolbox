@@ -12,6 +12,8 @@ const excluded = new Set([
   "png-to-jpg.html",
   "png-to-webp.html",
   "png-white-background.html",
+  "convert-multiple-webp-to-png.html",
+  "webp-to-jpg.html",
   // Internal docs and build tooling: producing these into dist/ publishes
   // DESIGN.md, PRODUCT.md and the build scripts to the live site.
   "DESIGN.md",

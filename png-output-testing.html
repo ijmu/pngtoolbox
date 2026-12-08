@@ -22,12 +22,13 @@
     <link rel="canonical" href="https://www.pngtoolbox.com/png-output-testing.html" />
     <link rel="alternate" hreflang="en" href="https://www.pngtoolbox.com/png-output-testing.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/png-output-testing.html" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-png.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "How PNGToolbox Tests PNG Output", "description": "See how PNGToolbox checks WebP conversion, transparent pixels, background color removal, output dimensions, and downloaded PNG files.", "url": "https://www.pngtoolbox.com/png-output-testing.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-10-08", "datePublished": "2026-09-06"}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "How PNGToolbox Tests PNG Output", "description": "See how PNGToolbox checks WebP conversion, transparent pixels, background color removal, output dimensions, and downloaded PNG files.", "url": "https://www.pngtoolbox.com/png-output-testing.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-12-08", "datePublished": "2026-09-06"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pngtoolbox.com/"},{"@type":"ListItem","position":2,"name":"How PNGToolbox Tests PNG Output","item":"https://www.pngtoolbox.com/png-output-testing.html"}]}
@@ -49,7 +50,7 @@
     <main class="page article-page">
       <p class="eyebrow">Testing notes</p>
       <h1>How PNGToolbox Tests PNG Output</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 8 December 2026</p>
       <section>
         <h2>Why publish a test method?</h2>
         <p>PNG output can look correct in a preview while still having the wrong dimensions, a missing alpha channel, or an unexpectedly large file. PNGToolbox reports measurements from the processed canvas and uses downloadable files in its release checks. This page documents those checks so users can understand what the tool verifies and what still requires visual judgment.</p>
@@ -68,6 +69,10 @@
       </section>
       <section>
         <h2>How transparency is measured</h2>
+        <figure>
+          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the measured conversion pipeline: decode, draw, encode, then measure the produced file" />
+          <figcaption>Measurements are taken from the encoded output at the final step, never estimated from settings.</figcaption>
+        </figure>
         <p>The background tool creates an RGBA pixel buffer from the selected image. After applying the selected mode, tolerance, and feathering, it counts pixels whose alpha value is zero and divides that count by the total number of pixels. The percentage shown above the preview therefore includes both transparency created by the tool and fully transparent pixels already present in the source.</p>
         <p>The PNG size is measured from the blob produced by the browser's PNG encoder. Two browsers can produce slightly different byte sizes from the same pixels because encoder implementations are not guaranteed to be identical.</p>
       </section>
@@ -87,9 +92,15 @@
         </ul>
       </section>
       <section>
+        <h2>Benchmark corpus and reproduction</h2>
+        <p>Format claims on this site rest on a fixed six-image corpus: a 1920×1000 photo, a 1920×1080 screenshot, an 800×800 logo with alpha, 1440×1000 flat art, a 1400×1400 product cutout with alpha, and a 1440×1000 gradient. The corpus is generated deterministically by <code>bench_kit.py</code> (Pillow 11.0.0, NumPy 2.1.3, SciPy 1.13.1; measured 22 October 2026) and shipped as <code>corpus.zip</code> next to the script, so anyone can reproduce the published numbers byte for byte: sizes, PSNR, and SSIM reproduce exactly, while timing columns vary by machine and are labelled indicative.</p>
+        <p>Three studies run on the corpus. Study A encodes every image as PNG, JPG q85/q92, and WebP q80 and records output kilobytes plus alpha preservation — it is the source of the "18.2× larger" photo figure and the 100% alpha-retention counts quoted in the guides. Study B sweeps JPEG quality from 40 to 95 and compares 4:4:4, 4:2:2, and 4:2:0 chroma subsampling at fixed quality; it backs the quality-band advice (SSIM 0.888 at q75 vs 0.893 at q90 on the photo, at 2.94× the bytes). Study C compares nearest, bilinear, bicubic, and Lanczos resampling against a box-filter reference (downscale 2000→500: SSIM 0.645 nearest, 0.969 bilinear, 0.978 bicubic, 0.974 Lanczos). Each study writes a CSV that is published unedited in <code>assets/bench/</code>; guide pages cite the CSV values rather than rounding from memory.</p>
+        <p>Two rules keep the method honest. First, a number appears in a guide only if it exists in a published CSV row — if a claim cannot be traced to a row, it is rewritten as qualitative guidance. Second, corrections are treated as test failures: when a reader reproduces a different value, the corpus and script versions are checked first, and the guide is revised with a new review date rather than silently edited. The December 2026 revision of this page is an example: it adds this corpus description and re-verifies the alpha counts (1,056,057 and 229,211 transparent pixels) against study A before restating them.</p>
+      </section>
+      <section>
         <h2>Known limits</h2>
         <p>Color matching is not semantic subject detection. Hair, shadows, reflections, textured backgrounds, and colors shared with the subject often need a layered editor or a dedicated segmentation tool. Feathering can soften a halo but excessive values make fine edges partially transparent. Animated WebP is outside the intended workflow and may decode as a single frame.</p>
-        <p>Testing notes last reviewed in July 2026. Found a result that does not match this method? Use the <a href="./contact.html">contact page</a> and include the browser, source format, selected mode, and expected result without sending a private source image.</p>
+        <p>Testing notes last reviewed 8 December 2026. Found a result that does not match this method? Use the <a href="./contact.html">contact page</a> and include the browser, source format, selected mode, and expected result without sending a private source image.</p>
       </section>
     
       <section class="guide-cta-band">
