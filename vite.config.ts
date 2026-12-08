@@ -11,6 +11,8 @@ export default defineConfig({
         pngToJpg: resolve(__dirname, "png-to-jpg.html"),
         pngToWebp: resolve(__dirname, "png-to-webp.html"),
         whiteBg: resolve(__dirname, "png-white-background.html"),
+        batchConvert: resolve(__dirname, "convert-multiple-webp-to-png.html"),
+        webpToJpg: resolve(__dirname, "webp-to-jpg.html"),
       },
     },
   },

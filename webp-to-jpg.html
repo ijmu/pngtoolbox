@@ -19,6 +19,7 @@
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./site.webmanifest" />
@@ -26,7 +27,7 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to JPG: when the smaller lossy file is right", "description": "JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect.", "url": "https://www.pngtoolbox.com/webp-to-jpg.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Organization", "name": "PNGToolbox Editorial", "url": "https://www.pngtoolbox.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to JPG: when the smaller lossy file is right", "description": "JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect.", "url": "https://www.pngtoolbox.com/webp-to-jpg.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pngtoolbox.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.pngtoolbox.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Workflow", "item": "https://www.pngtoolbox.com/webp-to-jpg.html"}]}
@@ -55,11 +56,69 @@
           <div class="authorline">
             <span><strong>By PNGToolbox Editorial</strong></span>
             <span>Published 2026-10-22</span>
-            <span>Last reviewed 2026-10-22</span>
+            <span>Last reviewed 2026-12-08</span>
             <span><a href="./editorial-standards.html">How we test</a></span>
           </div>
           <div class="prose">
 <div class="keyfacts"><h2>At a glance</h2><ul><li>JPG has no alpha channel: converting a transparent WebP to JPG flattens it onto a matte colour, usually white.</li><li>Quality above roughly 90 buys almost nothing visually and multiplies the file: on our photo test, q90 was 2.94x the bytes of q75 while SSIM moved 0.888 to 0.893.</li><li>At q95 the measured PSNR fell below q85 (38.0 dB versus 38.9 dB) — the encoder was preserving noise rather than detail.</li><li>JPG remains the most universally accepted image format, which is often the only reason the conversion is necessary.</li></ul></div>
+<h2 id="convert-here">Convert WebP to JPG here</h2>
+<p>The converter below is preset to JPG output at quality 85 — the setting our measurements support for photographs. Drop one file or a batch, pick a matte colour if your WebP has transparency, and check the measured byte count of every result before downloading. Conversion runs locally; nothing is uploaded.</p>
+      <section id="tool" class="webp-workspace" aria-labelledby="tool-title">
+        <div class="webp-workspace-head">
+          <div><p class="eyebrow">WebP to JPG converter</p><h2 id="tool-title">Convert and verify</h2></div>
+          <button id="webpSampleBtn" class="secondary-button" type="button">Try the sample</button>
+        </div>
+        <div class="webp-workspace-grid">
+          <aside class="webp-controls">
+            <div id="webpPageDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop WebP files">
+              <input id="webpPageInput" type="file" accept="image/webp,.webp" multiple />
+              <span class="upload-plus" aria-hidden="true">+</span><p><strong>Choose WebP files</strong></p><span>or drop them here · up to 20 MB each</span>
+            </div>
+            <fieldset id="webpSizeControls" class="webp-size-controls" disabled>
+              <legend>Optional output size</legend>
+              <div class="field-row"><label>Width <input id="webpPageWidth" type="number" min="1" max="12000" inputmode="numeric" placeholder="Original" /></label><label>Height <input id="webpPageHeight" type="number" min="1" max="12000" inputmode="numeric" placeholder="Original" /></label></div>
+              <label class="check-row"><input id="webpPageLock" type="checkbox" checked /> Keep each image ratio</label>
+            </fieldset>
+            <fieldset id="webpFormatControls" class="webp-size-controls">
+              <legend>Output format</legend>
+              <div class="field-row">
+                <label>Convert to
+                  <select id="webpPageFormat">
+                    <option value="png">PNG — lossless, keeps transparency</option>
+                    <option value="jpg" selected>JPG — smallest files for photos</option>
+                    <option value="webp">WebP — smallest files for the web</option>
+                  </select>
+                </label>
+              </div>
+              <div class="range-line" id="webpQualityRow">
+                <label for="webpPageQuality">JPG quality</label>
+                <input id="webpPageQuality" type="range" min="40" max="95" value="85" />
+                <output id="webpQualityValue">85%</output>
+              </div>
+              <div class="jpg-background" id="webpMatteRow">
+                <label>JPG background<select id="webpPageMatte"><option value="#ffffff">White</option><option value="#000000">Black</option><option value="custom">Custom</option></select></label>
+                <label>Custom color<input id="webpPageMatteColor" type="color" value="#ffffff" hidden /></label>
+              </div>
+              <p class="field-help" id="webpFormatNote" hidden>Some browsers cannot re-encode WebP. If that happens the file is saved as PNG instead and every affected row says so.</p>
+            </fieldset>
+            <button id="webpPageConvert" class="primary-button" type="button" disabled>Convert selected files</button>
+            <button id="webpPageClear" class="secondary-button" type="button" disabled>Clear queue</button>
+            <progress id="webpPageProgress" class="progress-bar" max="100" value="0" hidden>0%</progress>
+            <div id="webpPageStatus" class="status" role="status">Choose WebP files to start.</div>
+          </aside>
+          <div class="webp-results" aria-live="polite">
+            <div class="webp-results-head"><div><strong>Conversion report</strong><span>Measured in your browser</span></div><span id="webpPageCount">0 files</span></div>
+            <div id="webpPageEmpty" class="webp-empty"><span class="preview-symbol">JPG</span><h3>Your measured results appear here</h3><p>Each row reports source dimensions, output dimensions, source size, output size, and a direct download.</p></div>
+            <p id="webpPageSummary" class="webp-summary" hidden></p>
+            <div id="webpPageResults" class="webp-result-list"></div>
+            <button id="webpPageZip" class="primary-button webp-zip" type="button" hidden>Download all as ZIP</button>
+          </div>
+        </div>
+      </section>
+<figure>
+<img src="./assets/diagram-matte.svg" width="760" height="220" alt="Diagram showing a transparent image flattened onto white, black, and custom matte colors when converted to JPG" />
+<figcaption>JPG cannot store transparency. The matte colour you choose becomes the background, and semi-transparent edge pixels blend against it.</figcaption>
+</figure>
 <h2 id="why-people-convert-to-jpg-at-all">Why people convert to JPG at all</h2>
 <p>Not because it is better — WebP is a more modern codec with better compression at comparable quality, and PNG is lossless. People convert to JPG because something downstream refuses anything else: an upload form with a fixed file-type list, an older desktop application, a print shop's workflow, a piece of hardware that reads memory cards, or an email system that renders attachments inconsistently.</p>
 <p>In those situations the question is not "is JPG good" but "what is the least damaging JPG I can produce from this file".</p>
@@ -178,5 +237,6 @@
     <span>All processing happens locally in your browser.</span>
   </div>
 </footer>
+    <script type="module" src="./src/webp-tool.ts"></script>
   </body>
 </html>

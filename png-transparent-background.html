@@ -21,13 +21,14 @@
     <link rel="canonical" href="https://www.pngtoolbox.com/png-transparent-background.html" />
     <link rel="alternate" hreflang="en" href="https://www.pngtoolbox.com/png-transparent-background.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/png-transparent-background.html" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
+<!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
     <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-png.css" />
     <link rel="stylesheet" href="./transparent-tool.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG Transparent Background: Alpha vs White | PNGToolbox", "description": "Learn how a PNG transparent background differs from white pixels, how alpha opacity works, and when transparency is best for logos, products, and graphics.", "url": "https://www.pngtoolbox.com/png-transparent-background.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-10-08", "datePublished": "2026-09-06"}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG Transparent Background: Alpha vs White | PNGToolbox", "description": "Learn how a PNG transparent background differs from white pixels, how alpha opacity works, and when transparency is best for logos, products, and graphics.", "url": "https://www.pngtoolbox.com/png-transparent-background.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-12-08", "datePublished": "2026-09-06"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pngtoolbox.com/"},{"@type":"ListItem","position":2,"name":"PNG Transparent Background: Alpha vs White | PNGToolbox","item":"https://www.pngtoolbox.com/png-transparent-background.html"}]}
@@ -49,7 +50,7 @@
     <main class="page article-page">
       <p class="eyebrow">Visual PNG guide</p>
       <h1>PNG Transparent Background: Alpha vs White</h1>
-      <p class="page-meta">Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 8 December 2026</p>
       <p>A PNG transparent background stores opacity for individual pixels. Unlike a white background, transparent areas reveal whatever page, slide, thumbnail, or design sits behind the image.</p>
       <div class="transparency-evidence" aria-label="Transparency diagrams">
         <figure>
@@ -76,6 +77,15 @@
             <tr><td>0 / 0%</td><td>Fully transparent</td><td>Removed background area</td></tr>
           </tbody>
         </table>
+      </section>
+      <section>
+        <h2>Alpha, measured: what survives conversion</h2>
+        <p>Transparency claims are easy to make and worth verifying, so our benchmark corpus includes two alpha test images with known transparent-pixel counts. The product cutout (1400×1400) contains 1,056,057 fully transparent pixels, 53.9% of the frame; the logo (800×800) contains 229,211, or 35.8%. Encoded as PNG, both files preserved 100% of their alpha-0 pixels — the output alpha channel matched the source pixel for pixel. The same images encoded as JPG q85 lost the alpha channel entirely, as JPEG has no place to store it: the cutout's transparent area became white (82.8 KB) and the logo's became white (31.1 KB).</p>
+        <p>Size is the other half of the story. The cutout's PNG measured 401.5 KB against 25.0 KB for its WebP source (16.1×), and the logo's PNG measured 70.3 KB against 7.9 KB (8.9×). Transparent regions compress well in PNG — long runs of identical transparent pixels cost almost nothing — but the subject's photographic detail still pays the full lossless price. That is why a transparent PNG of a photograph is large, while a transparent PNG of a flat logo is not: in the same study, flat art measured 190.2 KB as PNG, and its WebP source was 24.7 KB. When a marketplace or slide deck needs the cutout, PNG's cost buys exact alpha; when the destination flattens onto white anyway, converting to JPG first is smaller and visually identical. Method and raw data: <a href="./benchmark-2026.html">format benchmark</a>.</p>
+        <figure>
+          <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram showing a subject on a solid background, the same subject with transparent background over a checkerboard, and the cutout on a dark backdrop" />
+          <figcaption>The checkerboard marks alpha-0 pixels. A white background would stay a white rectangle on the dark backdrop; transparency does not.</figcaption>
+        </figure>
       </section>
       <section>
         <h2>Why logos often use transparent PNG</h2>
