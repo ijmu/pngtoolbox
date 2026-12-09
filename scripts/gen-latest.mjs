@@ -2,6 +2,14 @@
 // Runs at build time so newly published pages appear automatically.
 import { readFileSync, writeFileSync } from "node:fs";
 const EXCLUDE = new Set(["about.html","contact.html","privacy.html","terms.html","404.html","index.html"]);
+// Pages that 301-redirect (vercel.json) must not be listed as latest content.
+try {
+  const vc = JSON.parse(readFileSync("vercel.json", "utf8"));
+  for (const r of vc.redirects || []) {
+    const m = /^\/([a-z0-9-]+\.html)$/.exec(r.source || "");
+    if (m) EXCLUDE.add(m[1]);
+  }
+} catch {}
 const sm = readFileSync("sitemap.xml", "utf8");
 const entries = [...sm.matchAll(/<loc>https:\/\/[^/]+\/([^<]*)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
   .map(m => ({ page: m[1] || "index.html", lastmod: m[2] }))
