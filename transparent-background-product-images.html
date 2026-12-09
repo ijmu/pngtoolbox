@@ -4,6 +4,7 @@
     <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:2000});window.gtag("set","ads_data_redaction",true);</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <meta name="theme-color" content="#f6f5f2" />
     <title>Transparent Product Images for Stores - PNGToolbox</title>
     <meta name="description" content="Learn how transparent PNG product images help ecommerce listings, catalogs, thumbnails, and promotional graphics look cleaner." />
@@ -79,7 +80,13 @@
         <p>If the subject loses detail, reduce tolerance. If the background remains visible, increase tolerance or start from a cleaner source image.</p>
       </section>
       <section>
-        <h2>FAQ</h2>
+              <h2>Marketplace and storefront requirements</h2>
+      <p>Amazon requires product images on a pure white background (RGB 255, 255, 255) for the main listing image, while eBay and Etsy accept transparent or lifestyle backgrounds for secondary images. A transparent PNG master lets you generate every variant from one file: composite it onto white for Amazon, onto your brand color for your own store, and onto a lifestyle scene for social posts. Keep the master at least 2000 pixels on the longest side so zoom views stay sharp, and export marketplace copies at the exact pixel size each platform requests instead of letting the platform rescale a transparent file, which can introduce gray fringing around the product edge.</p>
+      <h2>Common edge problems and how to fix them</h2>
+      <p>White halos appear when the original photo was shot on a light background and the cutout keeps a one-pixel fringe of the old backdrop. Zoom to 200 percent and inspect the edge against both a black and a white backdrop; a halo that shows on black means light pixels remain in the alpha edge. Slightly contracting the selection by one pixel, or re-exporting with a cleaner source photo, removes most fringing. Jagged stair-step edges usually mean the source image was too small: upscale the photo before cutting out, not after, because alpha edges scale cleanly while photo detail does not. Semi-transparent areas such as glass, mesh, and shadows need a soft alpha gradient rather than a hard cutout; if your product includes glass or fabric, keep those regions partially transparent instead of forcing them fully opaque or fully removed.</p>
+      <h2>File size for transparent product images</h2>
+      <p>Transparent PNG files are larger than JPEG because alpha adds a fourth channel and PNG compression is lossless. For a 2000-pixel product image, expect roughly 1 to 4 MB as PNG-32. If your storefront limits upload size, first crop tightly to the product so no empty transparent margin is stored, then try PNG-8 with 256 colors for simple products without gradients; photographic products with soft shadows usually need PNG-32 to avoid banding in the shadow. Where the platform supports it, WebP with alpha typically cuts the same image to a third of the PNG size while keeping the transparent background.</p>
+      <h2>FAQ</h2>
         <h3>Can the tool remove complex backgrounds?</h3>
         <p>It is designed for simple color-based cleanup. Complex backgrounds may need a dedicated cutout editor.</p>
         <h3>Should product images always be transparent?</h3>
