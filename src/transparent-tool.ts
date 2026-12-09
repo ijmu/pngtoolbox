@@ -1,4 +1,5 @@
-export {};
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 type Rgb = { r: number; g: number; b: number };
 
@@ -127,6 +128,7 @@ async function process(): Promise<void> {
   outputMetric.textContent = `${output.width} x ${output.height}, ${transparentPercent.toFixed(1)}% fully transparent, ${formatBytes(outputBlob.size)}`;
   status.textContent = "Result measured. Click the preview to sample another background color or download the PNG.";
   downloadButton.disabled = false;
+  trackCompleted({ tool: "transparent" });
 }
 
 function show(mode: "result" | "original"): void {
@@ -152,6 +154,7 @@ async function loadFile(file: File): Promise<void> {
     image.src = url;
   });
   sourceFile = file;
+  trackFileAdded(1, "file");
   originalCanvas.width = image.naturalWidth;
   originalCanvas.height = image.naturalHeight;
   const context = originalCanvas.getContext("2d", { willReadFrequently: true });
@@ -252,6 +255,7 @@ fileInput.addEventListener("change", () => {
   if (file) void loadFile(file).catch((error) => { status.textContent = error.message; });
 });
 sampleButton.addEventListener("click", (event) => {
+  trackSample("transparent");
   event.stopPropagation();
   void makeSample().then(loadFile).catch((error) => { status.textContent = error.message; });
 });
@@ -277,7 +281,9 @@ downloadButton.addEventListener("click", () => {
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  trackDownload("single", { tool: "transparent" });
   status.textContent = `Downloaded ${formatBytes(outputBlob.size)} transparent PNG.`;
 });
 
 reset();
+initPeerUi();

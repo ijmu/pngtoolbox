@@ -3,6 +3,8 @@
 import type { Job, OutFormat, Result } from "./convert-core";
 import { convertJob, decodeJobs, downloadBlob, formatBytes, zipResults } from "./convert-core";
 import { readImageMeta, type ImageMeta } from "./meta";
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 type ItemStatus = "queued" | "converting" | "ready" | "substituted" | "failed";
 type ConverterItem = { job: Job; meta: ImageMeta; status: ItemStatus; result?: Result; error?: string };
@@ -212,6 +214,29 @@ export function createConverter(options: {
       const change = delta === 0 ? "same size" : `${delta < 0 ? "−" : "+"}${formatBytes(Math.abs(delta))}`;
       const actual = item.result.blob.type === "image/png" ? "PNG" : item.result.blob.type === "image/webp" ? "WebP" : "JPG";
       state.textContent = `${actual}: ${item.result.outputWidth} × ${item.result.outputHeight} · ${formatBytes(item.result.blob.size)} (${change})`;
+      const compare = document.createElement("p");
+      compare.className = "result-compare";
+      const ratio = item.result.blob.size / Math.max(1, item.job.file.size);
+      compare.textContent = ratio >= 1.05
+        ? `${actual} ${formatBytes(item.result.blob.size)} — ${ratio.toFixed(1)}× the original (${formatBytes(item.job.file.size)})`
+        : `${formatBytes(item.job.file.size)} → ${formatBytes(item.result.blob.size)} · ${Math.max(0, Math.round((1 - ratio) * 100))}% smaller`;
+      detail.append(compare);
+      if (actual === "PNG" && ratio >= 1.5 && item.job.width * item.job.height >= 300000) {
+        const hint = document.createElement("p");
+        hint.className = "format-warning";
+        hint.textContent = "This looks like a photo — JPG is usually far smaller than PNG for photos.";
+        const switchBtn = document.createElement("button");
+        switchBtn.type = "button";
+        switchBtn.className = "secondary-button";
+        switchBtn.textContent = "Switch to JPG and re-run";
+        switchBtn.addEventListener("click", () => {
+          ui.formatSelect.value = "jpg";
+          syncFormatControls();
+          void retryItem(item);
+        });
+        hint.append(document.createElement("br"), switchBtn);
+        detail.append(hint);
+      }
     }
     detail.append(state);
 
@@ -235,7 +260,7 @@ export function createConverter(options: {
       download.type = "button";
       download.className = "secondary-button";
       download.textContent = `Download ${actual}`;
-      download.addEventListener("click", () => item.result && downloadBlob(item.result.blob, item.result.filename));
+      download.addEventListener("click", () => { if (item.result) { trackDownload("single", { output_format: item.result.blob.type }); downloadBlob(item.result.blob, item.result.filename); } });
       const compare = document.createElement("button");
       compare.type = "button";
       compare.className = "secondary-button";
@@ -313,19 +338,21 @@ export function createConverter(options: {
     }
   }
 
-  async function addFiles(files: File[]): Promise<void> {
+  async function addFiles(files: File[], source = "file"): Promise<void> {
     ui.status.textContent = `Reading ${files.length} file${files.length === 1 ? "" : "s"} on this device…`;
     const { jobs, skipped } = await decodeJobs(files, options.accept);
     const added = await Promise.all(jobs.map(async (job): Promise<ConverterItem> => ({ job, meta: await inspect(job), status: "queued" })));
     items = [...items, ...added];
     renderItems();
+    if (added.length) trackFileAdded(added.length, source);
     if (!added.length) {
       ui.status.textContent = "No usable files were added. Choose supported files within the stated size limit.";
     } else if (skipped.length) {
       ui.status.textContent = `${added.length} file${added.length === 1 ? "" : "s"} added. ${skipped.length} skipped because they were unsupported, unreadable, or over the stated size limit.`;
     } else {
-      ui.status.textContent = `${added.length} file${added.length === 1 ? " is" : "s are"} ready. Choose settings, then convert.`;
+      ui.status.textContent = `${added.length} file${added.length === 1 ? " is" : "s are"} ready. Converting automatically…`;
     }
+    if (added.length) await runConversion();
   }
 
   function setBusy(value: boolean): void {
@@ -345,6 +372,7 @@ export function createConverter(options: {
       const result = await convertJob(item.job, current);
       item.result = result;
       item.status = result.substituted ? "substituted" : "ready";
+      trackCompleted({ output_format: result.blob.type });
     } catch (error) {
       item.status = "failed";
       item.error = error instanceof Error ? error.message : "The browser could not convert this file.";
@@ -391,7 +419,7 @@ export function createConverter(options: {
     ui.status.textContent = `Choose ${fileLabel} to start.`;
   });
 
-  ui.convertButton.addEventListener("click", async () => {
+  async function runConversion(): Promise<void> {
     if (!items.length || busy) return;
     releaseResultUrls();
     items.forEach((item) => { item.status = "queued"; item.result = undefined; item.error = undefined; });
@@ -414,13 +442,16 @@ export function createConverter(options: {
     else ui.status.textContent = "No files were converted. Review each error, then retry or choose different settings.";
     if (substituted) ui.status.textContent += ` ${substituted} result${substituted === 1 ? "" : "s"} used PNG because WebP encoding was unavailable.`;
     window.setTimeout(() => { ui.progress.hidden = true; }, 500);
-  });
+  }
+
+  ui.convertButton.addEventListener("click", () => { void runConversion(); });
 
   ui.zipButton.addEventListener("click", async () => {
     const results = successfulResults();
     ui.status.textContent = `Packaging ${results.length} successful files…`;
     try {
       const blob = await zipResults(results, "converted.zip");
+      trackDownload("zip", { file_count: results.length });
       downloadBlob(blob, `converted-${results.length}-files.zip`);
       ui.status.textContent = "ZIP downloaded.";
     } catch {
@@ -429,11 +460,12 @@ export function createConverter(options: {
   });
 
   ui.sampleButton.addEventListener("click", async () => {
+    trackSample("converter");
     ui.sampleButton.disabled = true;
     try {
       if (options.makeSample) {
         const file = await options.makeSample();
-        if (file) await addFiles([file]);
+        if (file) await addFiles([file], "sample");
         else ui.status.textContent = "Sample unavailable; choose your own WebP file.";
         return;
       }
@@ -454,7 +486,7 @@ export function createConverter(options: {
       context.fillText("local sample", 480, 390);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.88));
       if (!blob) throw new Error("This browser cannot create a WebP sample.");
-      await addFiles([new File([blob], "pngtoolbox-sample.webp", { type: "image/webp" })]);
+      await addFiles([new File([blob], "pngtoolbox-sample.webp", { type: "image/webp" })], "sample");
     } catch {
       ui.status.textContent = "Sample unavailable; choose your own WebP file.";
     } finally {
@@ -474,6 +506,13 @@ export function createConverter(options: {
   ui.formatSelect.addEventListener("change", syncFormatControls);
   ui.matteSelect?.addEventListener("change", syncFormatControls);
 
+  window.addEventListener("paste", (event) => {
+    const files = Array.from(event.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
+    if (files.length) { event.preventDefault(); void addFiles(files, "paste"); }
+  });
+
+  ui.convertButton.textContent = "Re-run with current settings";
   syncFormatControls();
   renderItems();
+  initPeerUi();
 }
