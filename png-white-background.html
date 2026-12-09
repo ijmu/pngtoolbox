@@ -7,13 +7,16 @@
     <meta name="theme-color" content="#f6f5f2" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <title>Add a White Background to a PNG — E-commerce Ready | PNGToolbox</title>
-    <meta name="description" content="Give transparent PNG files a pure white or custom colour background in your browser — batch processing, measured sizes, ZIP export. Built for marketplace product images. No upload, no account." />
+    <meta name="description" content="Give transparent PNGs a pure white or custom background in your browser — batch processing, measured sizes, ZIP export. Built for marketplace product images." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PNGToolbox" />
     <meta property="og:title" content="Add a White Background to a PNG — E-commerce Ready" />
     <meta property="og:description" content="Flatten transparent PNGs onto white or any custom colour, in a batch, locally. Measured results and ZIP export — nothing is uploaded." />
     <meta property="og:url" content="https://www.pngtoolbox.com/png-white-background.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PNGToolbox — free browser-local WebP and PNG tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Add a White Background to a PNG — E-commerce Ready" />
     <meta name="twitter:description" content="Flatten transparent PNGs onto white or any custom colour, in a batch, locally. Measured results and ZIP export — nothing is uploaded." />
@@ -28,10 +31,13 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-png.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox White Background Tool", "url": "https://www.pngtoolbox.com/png-white-background.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that flattens transparent PNG files onto a white or custom colour background, with batch processing and measured results.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["White, black, or custom background", "Batch processing with ZIP export", "Measured per-file results", "PNG output stays lossless", "Local browser processing"], "dateModified": "2026-11-07"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox White Background Tool", "url": "https://www.pngtoolbox.com/png-white-background.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that flattens transparent PNG files onto a white or custom colour background, with batch processing and measured results.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["White, black, or custom background", "Batch processing with ZIP export", "Measured per-file results", "PNG output stays lossless", "Local browser processing"], "dateModified": "2026-12-09"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pngtoolbox.com/"},{"@type":"ListItem","position":2,"name":"Add a White Background to a PNG","item":"https://www.pngtoolbox.com/png-white-background.html"}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the output still a PNG instead of a JPG?", "acceptedAnswer": {"@type": "Answer", "text": "Because flattening and compressing are separate decisions. Flattening already shrinks the PNG (see the measured table); encoding to JPG would add loss on top and is only worth it for photographic files with a strict size limit. PNG keeps the result artefact-free."}}, {"@type": "Question", "name": "My image has a soft drop shadow. What happens to it?", "acceptedAnswer": {"@type": "Answer", "text": "Shadows are partly transparent pixels. They blend with your chosen background: on white the shadow survives as a grey gradient baked in; on black it effectively disappears. Check the preview row after flattening."}}, {"@type": "Question", "name": "Can I match a specific brand colour?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — choose \"Custom colour\" and pick the exact value. Use the colour's hex value from your design tool rather than eyeballing the picker, or the flattened file will show as a visible rectangle against the real background."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Flattening runs locally in this browser with the canvas API — your files are never transmitted to a server."}}]}
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -43,7 +49,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -51,7 +57,7 @@
       <section class="webp-intro" aria-labelledby="page-title">
         <p class="eyebrow">Local batch tool</p>
         <h1 id="page-title">Add a white background to a PNG — one click, whole batch</h1>
-        <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 7 November 2026</p>
+        <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 9 December 2026</p>
         <p>Marketplaces want product photos on a pure white background; your cutouts are transparent. This tool drops every PNG in a batch onto the background you choose — white, black, or an exact custom colour — and keeps the file a PNG, so no further loss is added on top of the flattening. Files are processed one by one in your browser.</p>
         <ul class="webp-trust" aria-label="Tool features"><li>White / black / custom</li><li>Batch ZIP export</li><li>Stays lossless PNG</li><li>No upload</li></ul>
       </section>
@@ -122,6 +128,8 @@
         <details><summary>Can I match a specific brand colour?</summary><p>Yes — choose "Custom colour" and pick the exact value. Use the colour's hex value from your design tool rather than eyeballing the picker, or the flattened file will show as a visible rectangle against the real background.</p></details>
         <details><summary>Are my images uploaded?</summary><p>No. Flattening runs locally in this browser with the canvas API — your files are never transmitted to a server.</p></details>
       </section>
+      <section class="webp-steps" aria-labelledby="steps-title"><div class="section-head"><p class="eyebrow">Step by step</p><h2 id="steps-title">White background in three steps</h2></div><ol><li><strong>Choose transparent PNGs</strong>Drop the cutouts you need flattened — batches welcome, up to 20 MB each.</li><li><strong>Pick the background</strong>Pure white for marketplace listings, or a custom colour matched to your page.</li><li><strong>Flatten, verify, download</strong>Every row reports the measured output size before you download the PNG or the ZIP.</li></ol></section>
+      <section class="webp-related" aria-labelledby="related-title"><div class="section-head"><p class="eyebrow">Related tools</p><h2 id="related-title">Continue with a focused task</h2></div><div class="related-tools"><a href="./how-to-make-png-background-transparent.html"><span>Transparency</span><strong>Make a background transparent</strong><small>The reverse trip: remove a solid background from a photo.</small></a><a href="./png-for-ecommerce.html"><span>Guide</span><strong>PNG for product images</strong><small>Marketplace requirements and the cutout workflow end to end.</small></a><a href="./png-to-jpg.html"><span>Convert</span><strong>PNG to JPG</strong><small>Flatten and convert in one step when JPG is required.</small></a></div></section>
       <section class="guide-cta-band">
         <h2>Ready to flatten?</h2>
         <p>Drop a batch of cutouts, pick white, and download marketplace-ready PNGs — measured, private, and free.</p>
@@ -132,7 +140,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

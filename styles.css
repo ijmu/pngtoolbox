@@ -32,7 +32,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   min-width: 320px;
@@ -1049,3 +1049,78 @@ html.light {
   cursor: pointer;
 }
 .webp-output-actions .file-remove { margin-left: auto; }
+
+/* ===== UI/content optimization layer (2026-12-09) =====
+   Fixes from the 2026-12-09 product diagnosis: tool pages were trapped in the
+   780px article column with unstyled intro classes, several touch targets sat
+   below 44px, and manual dark mode left hard-coded paragraph colours behind. */
+
+/* Tool pages get the full workspace width; prose sections keep a readable measure. */
+main.page.webp-page { max-width: 1200px; padding: 44px 22px 84px; }
+main.page.webp-page section { border-bottom: none; padding: 0; }
+.webp-intro { max-width: 880px; margin: 0 auto 30px; }
+.webp-intro h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
+.webp-intro > p:not(.page-meta) { font-size: 1.06rem; line-height: 1.65; max-width: 64ch; }
+.webp-trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.webp-trust li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.webp-trust li::before { content: "✓ "; color: var(--accent); }
+.webp-method, .webp-decision, .webp-guide, .webp-faq, .webp-steps, .webp-related { max-width: 880px; margin: 52px auto 0; }
+.webp-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.webp-steps li { counter-increment: step; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink-2); font-size: 0.92rem; line-height: 1.55; }
+.webp-steps li::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 10px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 0.9rem; }
+.webp-steps li strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 0.98rem; }
+.webp-related .related-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.related-tools a { display: grid; gap: 4px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color 0.18s ease, transform 0.18s ease; }
+.related-tools a:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.related-tools a > span { color: var(--accent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.related-tools a strong { font-size: 0.96rem; }
+.related-tools a small { color: var(--ink-2); line-height: 1.45; }
+
+/* Touch targets: every interactive element reaches at least 44px. */
+.theme-toggle { width: 44px; height: 44px; flex: none; }
+.topbar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; white-space: nowrap; }
+.brand { min-height: 44px; }
+.primary-button, .secondary-button, .actions button { min-height: 48px; justify-content: center; }
+.try-sample, .sample-action { min-height: 44px; padding: 10px 20px; white-space: nowrap; }
+.preview-tabs button, .segmented-control .segment { min-height: 40px; padding: 9px 18px; white-space: nowrap; }
+.webp-output-actions button { min-height: 44px; }
+.file-remove { width: 44px; height: 44px; }
+.icon-action { height: 44px; }
+.preset { min-height: 44px; }
+input[type="text"], input[type="number"], input[type="email"], select { min-height: 44px; }
+input[type="range"] { min-height: 44px; }
+.check-row { min-height: 44px; }
+.guide-related a { display: inline-flex; align-items: center; min-height: 44px; }
+.cta-band a.btn { display: inline-flex; align-items: center; min-height: 44px; }
+.rail a { padding-block: 0.55rem; }
+.footer-col a { padding-block: 7px; }
+details summary { min-height: 44px; }
+.hp-faq-list summary { min-height: 44px; }
+.text-action { min-height: 44px; padding: 8px 10px; }
+
+/* Labels and badges never wrap into vertical stacks. */
+.pill, .local-note, .hp-badge, .hp-chips li, .webp-trust li, .hub-item .tag, .webp-results-head > span:last-child { white-space: nowrap; }
+.hp-chips li { flex: none; }
+
+/* Sticky-header anchor offset so #tool never hides under the topbar. */
+section[id], h2[id], h3[id] { scroll-margin-top: 104px; }
+
+/* Manual dark mode (html.dark with a light OS) must recolour hard-coded prose. */
+html.dark main.page p, html.dark main.page li, html.dark .task-content p, html.dark .task-content li,
+html.dark .transparent-content p, html.dark .transparent-content li { color: var(--ink-2); }
+html.dark .format-warning { color: #f0c76a; }
+html.dark .webp-steps li::before { color: var(--accent); }
+
+/* Conversion path on small screens: primary actions go full width. */
+@media (max-width: 720px) {
+  .webp-steps ol, .webp-related .related-tools { grid-template-columns: 1fr; }
+  main.page.webp-page { padding: 30px 16px 64px; }
+  .webp-intro { margin-bottom: 22px; }
+  .webp-method, .webp-decision, .webp-guide, .webp-faq, .webp-steps, .webp-related { margin-top: 40px; }
+  .webp-controls .primary-button, .webp-controls .secondary-button, .webp-zip,
+  .preset-actions button, .transparent-actions button { width: 100%; }
+  .webp-workspace, .preset-workspace, .transparent-workspace { padding: 18px 16px; }
+  .dropzone, .preset-dropzone, .transparent-dropzone { padding: 26px 14px; }
+  .webp-results { padding: 16px; }
+  .webp-output-row .primary-button, .webp-output-row .secondary-button { width: 100%; }
+}

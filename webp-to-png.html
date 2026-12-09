@@ -14,6 +14,9 @@
     <meta property="og:description" content="Convert one or many WebP files to PNG in your browser. Resize output, compare measured dimensions and file sizes, then download PNG files or one ZIP." />
     <meta property="og:url" content="https://www.pngtoolbox.com/webp-to-png.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PNGToolbox — free browser-local WebP and PNG tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WebP to PNG Converter - Batch, Resize &amp; Compare" />
     <meta name="twitter:description" content="Convert one or many WebP files to PNG in your browser. Resize output, compare measured dimensions and file sizes, then download PNG files or one ZIP." />
@@ -27,12 +30,18 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./identity-png.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to PNG Converter - Batch, Resize & Compare", "description": "Convert one or many WebP files to PNG in your browser. Resize output, compare measured dimensions and file sizes, then download PNG files or one ZIP.", "url": "https://www.pngtoolbox.com/webp-to-png.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-12-08", "datePublished": "2026-09-06"}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to PNG Converter - Batch, Resize & Compare", "description": "Convert one or many WebP files to PNG in your browser. Resize output, compare measured dimensions and file sizes, then download PNG files or one ZIP.", "url": "https://www.pngtoolbox.com/webp-to-png.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "dateModified": "2026-12-09", "datePublished": "2026-09-06"}
     </script>
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pngtoolbox.com/"},{"@type":"ListItem","position":2,"name":"WebP to PNG Converter - Batch, Resize &amp; Compare","item":"https://www.pngtoolbox.com/webp-to-png.html"}]}
     </script>
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
+      <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "Normal conversion happens locally in this browser. The tool reads selected files with browser APIs and does not need to send them to a conversion server."}}, {"@type": "Question", "name": "Does conversion improve quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. PNG avoids adding another lossy compression stage, but it cannot reconstruct detail that is missing from the source WebP."}}, {"@type": "Question", "name": "Can I resize a batch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One width or height can be applied to the whole batch. With ratio lock enabled, each file keeps its own aspect ratio during conversion."}}, {"@type": "Question", "name": "Can I output JPG instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose JPG in the output format panel and set a quality level. Transparent pixels are filled with white because JPG has no alpha channel."}}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox WebP to PNG Converter", "url": "https://www.pngtoolbox.com/webp-to-png.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that batch-converts WebP files to PNG with optional resizing, measured per-file results, and ZIP export.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["WebP to PNG conversion", "Batch queue with ZIP export", "Optional resize with ratio lock", "Transparency preservation", "Measured conversion report", "Local browser processing"], "dateModified": "2026-12-09"}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -42,7 +51,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -50,7 +59,7 @@
       <section class="webp-intro" aria-labelledby="page-title">
         <p class="eyebrow">Local batch converter</p>
         <h1 id="page-title">Convert WebP to PNG and inspect the real output</h1>
-      <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 8 October 2026</p>
+      <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 9 December 2026</p>
         <p>Choose one file or a batch, optionally resize it, then compare the decoded dimensions and measured file sizes before downloading. Files stay in this browser.</p>
         <ul class="webp-trust" aria-label="Tool features"><li>Batch ZIP export</li><li>Exact pixel sizes</li><li>No account</li><li>Local processing</li></ul>
       </section>
@@ -200,7 +209,9 @@
 <p>Source: file-size multipliers measured on 22 October 2026 with Pillow 11.0.0; raw CSV and the test corpus are published at ./assets/bench/.</p>
 </div>
 </section>
-<section class="guide-cta-band">
+<section class="webp-steps" aria-labelledby="steps-title"><div class="section-head"><p class="eyebrow">Step by step</p><h2 id="steps-title">WebP to PNG in three steps</h2></div><ol><li><strong>Choose WebP files</strong>Drop one file or a batch — up to 20 MB each, decoded locally, never uploaded.</li><li><strong>Resize if needed</strong>Set a width or height and the batch follows, each file keeping its own ratio.</li><li><strong>Convert and inspect</strong>Compare decoded dimensions and measured bytes per file, then download PNGs or one ZIP.</li></ol></section>
+      <section class="webp-related" aria-labelledby="related-title"><div class="section-head"><p class="eyebrow">Related tools</p><h2 id="related-title">Continue with a focused task</h2></div><div class="related-tools"><a href="./convert-multiple-webp-to-png.html"><span>Batch</span><strong>Batch WebP conversion</strong><small>Queue handling and ZIP export for large batches.</small></a><a href="./convert-webp-iphone.html"><span>Workflow</span><strong>Convert WebP on iPhone</strong><small>What Photos, Files, and Safari can do — and their limits.</small></a><a href="./convert-webp-android.html"><span>Workflow</span><strong>Convert WebP on Android</strong><small>Built-in options first, then the browser finish.</small></a><a href="./webp-to-jpg.html"><span>Convert</span><strong>WebP to JPG</strong><small>Smaller lossy output when PNG is more than you need.</small></a><a href="./png-to-webp.html"><span>Convert</span><strong>PNG to WebP</strong><small>The reverse trip for web delivery.</small></a><a href="./webp-compatibility-2026.html"><span>Guide</span><strong>When apps still fail to open WebP</strong><small>Why some tools still reject WebP, and the local fix.</small></a></div></section>
+      <section class="guide-cta-band">
         <h2>Ready to convert?</h2>
         <p>Batch-convert WebP files to PNG or JPG in your browser — measured, private, and free.</p>
         <a class="primary-button" href="./#tool">Open the converter</a>
@@ -210,7 +221,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">
