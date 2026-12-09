@@ -3,6 +3,8 @@
 import JSZip from "jszip";
 import type { Job } from "./convert-core";
 import { decodeJobs, downloadBlob, fileToImage, formatBytes } from "./convert-core";
+import { trackCompleted, trackDownload, trackFileAdded, trackSample } from "./analytics";
+import { initPeerUi } from "./peer-ui";
 
 function q<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -73,6 +75,7 @@ function renderJobs(): void {
 }
 
 async function addFiles(files: File[]): Promise<void> {
+  if (files.length) trackFileAdded(files.length, "file");
   const candidates = files.filter((file) => accept(file) && file.size <= MAX_INPUT_BYTES);
   const skipped = files.length - candidates.length;
   const decoded: Job[] = [];
@@ -141,7 +144,7 @@ convertButton.addEventListener("click", async () => {
       action.type = "button";
       action.className = "secondary-button";
       action.textContent = "Download PNG";
-      action.addEventListener("click", () => downloadBlob(result.blob, result.filename));
+      action.addEventListener("click", () => { trackDownload("single", { tool: "white-bg" }); downloadBlob(result.blob, result.filename); });
       detail.append(title, metaLine, action);
       row.append(image, detail);
       results.append(row);
@@ -175,7 +178,7 @@ zipButton.addEventListener("click", async () => {
       zip.file(name, result.blob);
     }
     const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
-    downloadBlob(blob, `flattened-${outputs.length}-files.zip`);
+    trackDownload("zip", { tool: "white-bg", file_count: outputs.length }); downloadBlob(blob, `flattened-${outputs.length}-files.zip`);
     status.textContent = "ZIP downloaded.";
   } catch {
     status.textContent = "This browser could not build the ZIP archive.";
@@ -207,6 +210,7 @@ matteSelect.addEventListener("change", () => {
 });
 
 sampleButton.addEventListener("click", async () => {
+  trackSample("white-bg");
   const canvas = document.createElement("canvas");
   canvas.width = 640;
   canvas.height = 640;
@@ -233,3 +237,5 @@ sampleButton.addEventListener("click", async () => {
 });
 
 renderJobs();
+
+initPeerUi();
