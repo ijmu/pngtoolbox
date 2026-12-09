@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <title>WebP to JPG: when the smaller lossy file is right | PNGToolbox</title>
-    <meta name="description" content="JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect." />
+    <meta name="description" content="JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality — and the quality slider costs more bytes than expected." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.pngtoolbox.com/webp-to-jpg.html" />
     <link rel="alternate" hreflang="en" href="https://www.pngtoolbox.com/webp-to-jpg.html" />
@@ -17,6 +17,9 @@
     <meta property="og:description" content="JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect." />
     <meta property="og:url" content="https://www.pngtoolbox.com/webp-to-jpg.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PNGToolbox — free browser-local WebP and PNG tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
@@ -27,10 +30,13 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to JPG: when the smaller lossy file is right", "description": "JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect.", "url": "https://www.pngtoolbox.com/webp-to-jpg.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "WebP to JPG: when the smaller lossy file is right", "description": "JPG is the format every tool accepts. Converting WebP to JPG costs transparency and a little quality, and the quality slider costs far more bytes than most people expect.", "url": "https://www.pngtoolbox.com/webp-to-jpg.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pngtoolbox.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.pngtoolbox.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Workflow", "item": "https://www.pngtoolbox.com/webp-to-jpg.html"}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does WebP to JPG keep transparency?", "acceptedAnswer": {"@type": "Answer", "text": "No. JPG has no alpha channel, so transparent pixels are blended with a background colour before encoding. If the cutout must stay a cutout, convert to PNG instead — in our benchmark the product-cutout test image kept all 1,056,057 transparent pixels as PNG."}}, {"@type": "Question", "name": "What JPG quality should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Quality 80–85 is the measured sweet spot. On our photo test, structural similarity (SSIM) was 0.8898 at quality 80, 0.8921 at 85, and 0.8926 at 90, while the file grew from 193.5 KB to 414.7 KB between 80 and 90 — bytes above 85 buy almost nothing the eye can see."}}, {"@type": "Question", "name": "When is JPG the wrong output?", "acceptedAnswer": {"@type": "Answer", "text": "For screenshots, logos, and flat graphics. In our format study the logo measured 31.1 KB as JPG against 6.3 KB as its PNG source, and the gradient 72.9 KB against 6.9 KB — JPG pays more bytes to lose sharpness and transparency on exactly that content."}}, {"@type": "Question", "name": "Are my WebP files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding, conversion, measurement, and ZIP packaging run locally in your browser. Your image files are not sent to a PNGToolbox server."}}]}
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
@@ -42,7 +48,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -186,6 +192,11 @@
 <p>The <a href="./#tool">converter</a> on this site exports to JPG or PNG from the same source file in one pass, locally in the browser — so you can compare the two outputs side by side against the original before deciding which one to send.</p>
 <h2 id="sources">Sources</h2>
 <ul><li>Joint Photographic Experts Group, <em>JPEG overview</em> — https://jpeg.org/jpeg/</li><li>Quality and size values measured on 22 October 2026 with Pillow 11.0.0 (libjpeg-turbo); raw CSV published at ./assets/bench/study-b-jpeg-quality.csv</li></ul>
+<h2 id="webp-to-jpg-faq">WebP to JPG questions</h2>
+<details><summary>Does WebP to JPG keep transparency?</summary><p>No. JPG has no alpha channel, so transparent pixels are blended with a background colour before encoding. If the cutout must stay a cutout, convert to PNG instead — in our benchmark the product-cutout test image kept all 1,056,057 transparent pixels as PNG.</p></details>
+<details><summary>What JPG quality should I choose?</summary><p>Quality 80–85 is the measured sweet spot. On our photo test, structural similarity (SSIM) was 0.8898 at quality 80, 0.8921 at 85, and 0.8926 at 90, while the file grew from 193.5 KB to 414.7 KB between 80 and 90 — bytes above 85 buy almost nothing the eye can see.</p></details>
+<details><summary>When is JPG the wrong output?</summary><p>For screenshots, logos, and flat graphics. In our format study the logo measured 31.1 KB as JPG against 6.3 KB as its PNG source, and the gradient 72.9 KB against 6.9 KB — JPG pays more bytes to lose sharpness and transparency on exactly that content.</p></details>
+<details><summary>Are my WebP files uploaded?</summary><p>No. Decoding, conversion, measurement, and ZIP packaging run locally in your browser. Your image files are not sent to a PNGToolbox server.</p></details>
 <div class="cta-band"><div><h2>Convert WebP files to PNG or JPG — in your browser</h2><p>Batch conversion, ZIP download, transparency kept. No upload.</p></div><a class="btn" href="./#tool">Open the converter</a></div>
           </div>
 <div class="related"><h2>Related reading</h2><div class="related-grid"><a href="./webp-to-png.html"><strong>WebP to PNG</strong><span>The lossless route, and what it costs in size</span></a><a href="./png-file-size.html"><strong>Why PNG files get large</strong><span>When a lossless file is the wrong tool</span></a><a href="./benchmark-2026.html"><strong>WebP to PNG benchmark</strong><span>Measured sizes and transparency across six image types</span></a><a href="./image-formats-compared.html"><strong>PNG vs WebP vs JPEG vs AVIF</strong><span>Support in 2026 and a decision table</span></a></div></div>
@@ -196,7 +207,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

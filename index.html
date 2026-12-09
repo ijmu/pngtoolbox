@@ -12,7 +12,7 @@
     <title>WebP to PNG &amp; JPG Converter — Free &amp; Private | PNGToolbox</title>
     <meta
       name="description"
-      content="Convert WebP images to PNG, JPG, or WebP free online — batch conversion with ZIP download, optional resizing, adjustable quality, and transparency preserved. Runs 100% locally in your browser: no upload, no account."
+      content="Convert WebP to PNG, JPG, or WebP free in your browser — batch ZIP download, resizing, adjustable quality, transparency preserved. No upload, no account."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.pngtoolbox.com/" />
@@ -24,6 +24,9 @@
     <meta property="og:description" content="Batch-convert WebP images to PNG, JPG, or WebP with ZIP download, adjustable quality, and optional resizing — privately, in your browser. No upload, no account." />
     <meta property="og:url" content="https://www.pngtoolbox.com/" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PNGToolbox — free browser-local WebP and PNG tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WebP to PNG &amp; JPG Converter — Free &amp; Private | PNGToolbox" />
     <meta name="twitter:description" content="Batch-convert WebP images to PNG, JPG, or WebP with ZIP download, adjustable quality, and optional resizing — privately, in your browser. No upload, no account." />
@@ -39,12 +42,15 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <link rel="stylesheet" href="./homepage.css" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based WebP converter with PNG, JPG, and WebP output, batch ZIP export, optional resizing, adjustable quality, and local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["WebP to PNG conversion", "WebP to JPG conversion", "WebP re-encoding", "Adjustable output quality", "Batch conversion with ZIP download", "Transparency preservation", "Optional output resizing", "Measured conversion report", "Local browser processing", "No account required"], "dateModified": "2026-12-08"}
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser-based WebP converter with PNG, JPG, and WebP output, batch ZIP export, optional resizing, adjustable quality, and local processing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["WebP to PNG conversion", "WebP to JPG conversion", "WebP re-encoding", "Adjustable output quality", "Batch conversion with ZIP download", "Transparency preservation", "Optional output resizing", "Measured conversion report", "Local browser processing", "No account required"], "dateModified": "2026-12-09"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my WebP files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding, conversion, measurement, and ZIP packaging run locally in your browser. Your image files are not sent to a PNGToolbox server."}},{"@type":"Question","name":"Does PNG output keep transparency?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the WebP source has transparent pixels, PNG output preserves them. JPG output replaces transparent pixels with the background color you choose."}},{"@type":"Question","name":"Why can PNG output be larger than WebP?","acceptedAnswer":{"@type":"Answer","text":"PNG uses lossless compression, while WebP can use stronger lossy or lossless compression. The converter shows the actual size of every result."}},{"@type":"Question","name":"What are the WebP and file-size limits?","acceptedAnswer":{"@type":"Answer","text":"The converter is designed for still WebP images. Animated files may expose only one frame, each input is limited to 20 MB, and very large batches depend on available device memory."}}]}
     </script>
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
+      <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "HowTo", "name": "Convert WebP files to PNG, JPG, or WebP in your browser", "description": "Batch-convert WebP images locally with measured results and ZIP download.", "totalTime": "PT1M", "step": [{"@type": "HowToStep", "position": 1, "name": "Choose your files", "text": "Drop one WebP file or a whole batch into the converter. Files up to 20 MB each are decoded locally; nothing is uploaded."}, {"@type": "HowToStep", "position": 2, "name": "Convert in this tab", "text": "Pick PNG, JPG, or WebP output, adjust quality or output size if needed, then run the conversion in the browser."}, {"@type": "HowToStep", "position": 3, "name": "Download measured results", "text": "Check each output's real dimensions and byte size, then download files individually or as one ZIP."}]}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -54,7 +60,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -65,11 +71,20 @@
           <p class="hp-badge">Local WebP workspace</p>
           <h1 id="page-title">Convert WebP files <em>in your browser.</em></h1>
           <p class="hp-lead">Batch-convert to PNG, JPG, or WebP, adjust output settings, and download measured results without uploading.</p>
+          <div class="hp-cta-row">
+            <a class="primary-button hp-cta" href="#tool">Convert WebP files</a>
+            <a class="hp-cta-secondary" href="#how">How local conversion works &darr;</a>
+          </div>
           <ul class="hp-chips" aria-label="Converter highlights">
             <li>Batch-ready</li>
             <li>Measured output</li>
             <li>Files stay local</li>
           </ul>
+          <ol class="hp-steps" aria-label="How conversion works">
+            <li><strong>Choose your files</strong>Drop one WebP or a whole batch — up to 20 MB each, nothing is uploaded.</li>
+            <li><strong>Convert in this tab</strong>Pick PNG, JPG, or WebP, adjust quality or size, and convert locally.</li>
+            <li><strong>Download measured results</strong>Every output shows its real dimensions and bytes before you save it.</li>
+          </ol>
         </div>
       </section>
 
@@ -145,6 +160,9 @@
             <a class="tool-link" href="./png-white-background.html"><span>Background</span><strong>Add a white background</strong><small>Flatten transparent pixels onto white.</small></a>
             <a class="tool-link" href="./how-to-make-png-background-transparent.html"><span>Transparency</span><strong>Make a background transparent</strong><small>Remove a solid or near-solid background.</small></a>
             <a class="tool-link" href="./image-formats-compared.html"><span>Compare</span><strong>Compare image formats</strong><small>See measured trade-offs across common formats.</small></a>
+            <a class="tool-link" href="./webp-to-jpg.html"><span>Convert</span><strong>WebP to JPG</strong><small>The compatible output when a destination rejects WebP.</small></a>
+            <a class="tool-link" href="./convert-multiple-webp-to-png.html"><span>Batch</span><strong>Batch WebP to PNG</strong><small>Queue a whole folder and download one ZIP.</small></a>
+            <a class="tool-link" href="./png-transparent-background.html"><span>Transparency</span><strong>Transparent PNG guide</strong><small>When a background can be made transparent — and when it cannot.</small></a>
           </div>
         </div>
       </section>
@@ -155,7 +173,7 @@
         </div>
       </section>
 
-      <section class="hp-section" aria-labelledby="how-title">
+      <section id="how" class="hp-section" aria-labelledby="how-title">
         <div class="hp-section-inner">
           <div class="section-head compact-head"><p class="eyebrow">How it works</p><h2 id="how-title">Local processing, measured output</h2></div>
           <p>Most online converters upload your file to a server, convert it there, and send it back. PNGToolbox takes the opposite route: the converter on this page is a small program that runs entirely inside your browser tab. When you choose a WebP file, the browser's own image decoder reads the real pixels and dimensions — the filename is never trusted as evidence. The image is drawn onto a canvas at the size you requested (or its original size), encoded as PNG, JPG, or WebP, and the resulting file is measured byte for byte. The size in the report is the size of the actual file you download, not an estimate.</p>
@@ -164,7 +182,7 @@
             <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps: decode the WebP, draw it to a canvas, encode the output format, and measure the resulting bytes" />
             <figcaption>Decode, draw, encode, measure — all four steps run locally in this tab.</figcaption>
           </figure>
-          <p>The same local pipeline powers every tool on the site: <a href="./png-to-jpg.html">PNG to JPG</a> with a chosen matte colour, <a href="./png-to-webp.html">PNG to WebP</a> for web delivery, <a href="./png-white-background.html">white-background flattening</a> for marketplace listings, and the <a href="./how-to-make-png-background-transparent.html">solid-background remover</a> that turns white product photos into transparent PNGs. Each tool reports its own measured result — output dimensions, output bytes, and for the background tools the share of pixels that became fully transparent — so you can verify the file before it goes anywhere important.</p>
+          <p>The same local pipeline powers every tool on the site: <a href="./png-to-jpg.html">PNG to JPG</a> with a chosen matte colour, <a href="./png-to-webp.html">PNG to WebP</a> for web delivery, <a href="./png-white-background.html">white-background flattening</a> for marketplace listings, and the <a href="./how-to-make-png-background-transparent.html">solid-background remover</a> that turns white product photos into transparent PNGs. Each tool reports its own measured result — output dimensions, output bytes, and for the background tools the share of pixels that became fully transparent — so you can verify the file before it goes anywhere important. Converting on a phone instead? The <a href="./convert-webp-iphone.html">iPhone guide</a> and <a href="./convert-webp-android.html">Android guide</a> cover what the built-in tools can do and where this converter takes over.</p>
         </div>
       </section>
 
@@ -208,7 +226,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">
