@@ -28,10 +28,13 @@ export function initPeerUi(): void {
     const zip = document.querySelector<HTMLButtonElement>("#webpPageZip:not([hidden])");
     const single = document.querySelector<HTMLButtonElement>(".webp-output-row .webp-output-actions button, #transparentDownload:not([disabled]), #bgZip:not([hidden])");
     target = zip && !zip.hidden ? zip : single;
-    if (!target) { bar.hidden = true; return; }
+    if (!target) { if (!bar.hidden) bar.hidden = true; return; }
     const results = document.querySelectorAll(".webp-output-row.is-ready, .webp-output-row.is-substituted").length;
-    btn.textContent = zip && !zip.hidden ? `Download ZIP (${results} files)` : (target.textContent?.trim() || "Download");
-    bar.hidden = false;
+    const label = zip && !zip.hidden ? `Download ZIP (${results} files)` : (target.textContent?.trim() || "Download");
+    // Guard every write: this refresh runs from a body-wide MutationObserver,
+    // so an unconditional textContent/hidden write re-triggers itself forever.
+    if (btn.textContent !== label) btn.textContent = label;
+    if (bar.hidden) bar.hidden = false;
   };
   new MutationObserver(refresh).observe(document.body, { subtree: true, attributes: true, childList: true, attributeFilter: ["hidden", "disabled", "class"] });
   refresh();
