@@ -14,6 +14,7 @@ const excluded = new Set([
   "png-white-background.html",
   "convert-multiple-webp-to-png.html",
   "webp-to-jpg.html",
+  "remove-c2pa.html",
   // Internal docs and build tooling: producing these into dist/ publishes
   // DESIGN.md, PRODUCT.md and the build scripts to the live site.
   "DESIGN.md",

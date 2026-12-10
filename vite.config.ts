@@ -13,6 +13,7 @@ export default defineConfig({
         whiteBg: resolve(__dirname, "png-white-background.html"),
         batchConvert: resolve(__dirname, "convert-multiple-webp-to-png.html"),
         webpToJpg: resolve(__dirname, "webp-to-jpg.html"),
+        removeC2pa: resolve(__dirname, "remove-c2pa.html"),
       },
     },
   },

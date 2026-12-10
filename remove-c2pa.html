@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag("consent","default",{ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:2000});window.gtag("set","ads_data_redaction",true);</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
+    <meta name="theme-color" content="#f6f5f2" />
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+    <title>Remove C2PA from JPG &amp; PNG — Free, No Upload | PNGToolbox</title>
+    <meta name="description" content="Detect and remove C2PA Content Credentials from JPEG and PNG files in your browser. Byte-level removal: pixels, dimensions, and quality unchanged. Nothing is uploaded." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://www.pngtoolbox.com/remove-c2pa.html" />
+    <link rel="alternate" hreflang="en" href="https://www.pngtoolbox.com/remove-c2pa.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/remove-c2pa.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PNGToolbox" />
+    <meta property="og:title" content="Remove C2PA Content Credentials — JPG &amp; PNG, No Upload" />
+    <meta property="og:description" content="Check a JPEG or PNG for C2PA Content Credentials and strip the manifest locally. The image data is copied byte-for-byte, so nothing about the picture changes." />
+    <meta property="og:url" content="https://www.pngtoolbox.com/remove-c2pa.html" />
+    <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PNGToolbox — free browser-local WebP and PNG tools" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Remove C2PA Content Credentials — JPG &amp; PNG, No Upload" />
+    <meta name="twitter:description" content="Detect C2PA manifests in JPEG APP11 segments and PNG caBX chunks, remove them locally, and verify the output — without uploading your image." />
+    <meta name="twitter:image" content="https://www.pngtoolbox.com/og-image.png" />
+    <!-- Google Funding Choices CMP: paste the AdSense Privacy & messaging tag here once the GDPR message is published (see scripts/ADSENSE-CHECKLIST.md). Consent Mode v2 defaults above already deny ad/analytics storage until consent. -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633189368787002" crossorigin="anonymous"></script>
+    <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./identity-png.css" />
+    <style>
+      .c2pa-verdict { font-weight: 600; }
+      .c2pa-verdict.found { color: #b3261e; }
+      .c2pa-verdict.clean { color: #1e7d32; }
+      .c2pa-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      .c2pa-previews figure { margin: 0; }
+      .c2pa-previews img { max-width: 100%; height: auto; border: 1px solid var(--line, #ddd); }
+      .c2pa-previews figcaption { font-size: 0.85rem; margin-top: 4px; }
+      @media (max-width: 640px) { .c2pa-previews { grid-template-columns: 1fr; } }
+    </style>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "WebApplication", "name": "PNGToolbox C2PA Remover", "url": "https://www.pngtoolbox.com/remove-c2pa.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free browser tool that detects C2PA Content Credentials in JPEG and PNG files and removes the manifest with a byte-level edit, verifying the output by re-scanning and decoding it.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["C2PA detection in JPEG APP11 JUMBF segments", "C2PA detection in PNG caBX chunks", "Lossless byte-level removal", "Before/after comparison report", "Output re-scan and decode verification", "Local browser processing"], "dateModified": "2026-12-11"}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pngtoolbox.com/"},{"@type":"ListItem","position":2,"name":"Remove C2PA Content Credentials","item":"https://www.pngtoolbox.com/remove-c2pa.html"}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is C2PA?", "acceptedAnswer": {"@type": "Answer", "text": "C2PA is the Coalition for Content Provenance and Authenticity standard behind Content Credentials: a signed manifest embedded in a media file that records where the file came from and what edits it went through. Cameras, AI generators, and editing apps increasingly attach it."}}, {"@type": "Question", "name": "Does removing C2PA change my image?", "acceptedAnswer": {"@type": "Answer", "text": "No. The manifest lives in container blocks — APP11 segments in JPEG, caBX chunks in PNG — separate from the compressed pixel data. This tool deletes only those blocks and copies everything else byte-for-byte, so dimensions, pixels, and quality are identical."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Detection, removal, and verification all run on the file bytes inside this browser tab. Your image is never transmitted to a server."}}, {"@type": "Question", "name": "How do I know the removal worked?", "acceptedAnswer": {"@type": "Answer", "text": "The tool re-scans the cleaned output for C2PA blocks and decodes it to confirm the dimensions are unchanged. The comparison table shows the before and after measurements from the actual bytes."}}, {"@type": "Question", "name": "Should I remove Content Credentials from images I did not create?", "acceptedAnswer": {"@type": "Answer", "text": "This is a metadata management tool for your own files — for example, your own AI-generated or camera images that you want to publish without provenance data attached. Provenance information can matter to others, so only strip it from files you own or have the rights to modify."}}]}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDE7CN1DH1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XDE7CN1DH1");
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
+      <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
+    </header>
+    <main class="page webp-page">
+      <section class="webp-intro" aria-labelledby="page-title">
+        <p class="eyebrow">Metadata tool</p>
+        <h1 id="page-title">Remove C2PA Content Credentials from a JPG or PNG — without touching a single pixel</h1>
+        <p class="page-meta">By the <a href="./about.html">PNGToolbox Editorial Team</a> · Last reviewed: 11 December 2026</p>
+        <p>More cameras, AI image generators, and editing apps now embed a C2PA manifest — the signed "Content Credentials" record that says where an image came from and what was done to it. That record travels inside the file, in container blocks that sit next to the picture data rather than in it. If the image is yours and you would rather publish it without provenance data attached, this tool finds those blocks and deletes them, locally, and then proves the result by re-scanning and decoding the cleaned file.</p>
+        <ul class="webp-trust" aria-label="Tool features"><li>JPEG + PNG</li><li>Lossless removal</li><li>Verified output</li><li>No upload</li></ul>
+      </section>
+      <section id="tool" class="webp-workspace" aria-labelledby="tool-title">
+        <div class="webp-workspace-head">
+          <div><p class="eyebrow">C2PA remover</p><h2 id="tool-title">Check and clean</h2></div>
+          <button id="c2paSample" class="secondary-button" type="button">Try the sample</button>
+        </div>
+        <div class="webp-workspace-grid">
+          <aside class="webp-controls">
+            <div id="c2paDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a JPEG or PNG file">
+              <input id="c2paFile" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" />
+              <span class="upload-plus" aria-hidden="true">+</span><p><strong>Choose a JPG or PNG</strong></p><span>or drop it here · processed locally</span>
+            </div>
+            <button id="c2paDownload" class="primary-button" type="button" hidden>Download cleaned file</button>
+            <div id="c2paStatus" class="status" role="status">Choose a JPEG or PNG to check it for Content Credentials.</div>
+          </aside>
+          <div class="webp-results" aria-live="polite">
+            <div class="webp-results-head"><div><strong>Before / after report</strong><span>Measured from the file bytes</span></div></div>
+            <div id="c2paResult" hidden>
+              <p id="c2paVerdict" class="c2pa-verdict"></p>
+              <div class="table-scroll"><table class="data">
+                <thead><tr><th scope="col">Property</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                <tbody id="c2paTableBody"></tbody>
+              </table></div>
+              <h3>What was found</h3>
+              <ul id="c2paFindings"></ul>
+              <div class="c2pa-previews">
+                <figure><img id="c2paPreviewBefore" alt="Original image preview" /><figcaption>Original</figcaption></figure>
+                <figure><img id="c2paPreviewAfter" alt="Cleaned image preview" /><figcaption>After removal — identical pixels</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="webp-method" aria-labelledby="method-title">
+        <div class="section-head"><p class="eyebrow">How it works</p><h2 id="method-title">Where Content Credentials actually live in the file</h2></div>
+        <div class="evidence-grid">
+          <article><span class="evidence-number">01</span><h3>JPEG: APP11 JUMBF segments</h3><p>In a JPEG, the C2PA manifest is stored in APP11 marker segments that carry a JUMBF box labelled "c2pa". The tool walks the marker segments before the scan data, identifies those segments by their box structure, and drops them. Everything else — including the compressed scan data — is copied unchanged.</p></article>
+          <article><span class="evidence-number">02</span><h3>PNG: the caBX chunk</h3><p>PNG files carry the same JUMBF manifest in a dedicated ancillary chunk named caBX, and some writers also embed C2PA assertions in an XMP text chunk. The tool parses the chunk list, removes caBX and any text chunk containing C2PA data, and keeps every image chunk — IHDR, PLTE, IDAT, IEND — byte-identical.</p></article>
+          <article><span class="evidence-number">03</span><h3>Then it verifies</h3><p>Removal is only half the job. The cleaned bytes are parsed again to confirm no C2PA blocks remain, and the image is decoded to confirm it still opens at exactly the same dimensions. If a file's structure cannot be parsed safely, the tool refuses to touch it rather than guessing.</p></article>
+        </div>
+      </section>
+      <section class="webp-decision" aria-labelledby="what-title">
+        <div class="section-head"><p class="eyebrow">Background</p><h2 id="what-title">What C2PA is, and why your file might carry it</h2></div>
+        <p>C2PA — the Coalition for Content Provenance and Authenticity — is the industry standard behind the "Content Credentials" label you may have seen on AI-generated images and news photos. A C2PA manifest is a signed record embedded in the media file itself: it can state which device or model created the image, what edits were applied, and a cryptographic hash that ties the record to the pixels. When a platform or viewer supports Content Credentials, it can display that history to anyone looking at the image.</p>
+        <p>Manifests are added by a growing list of sources: AI image generators mark their output, some cameras sign photos at capture, and editing software can append its own assertions when you export. The manifest is usually a few kilobytes to a few tens of kilobytes, which is why a file can grow noticeably after an edit that changed nothing visually.</p>
+        <div class="table-scroll"><table class="data">
+          <thead><tr><th>Format</th><th>Where the manifest sits</th><th>What this tool removes</th><th>What stays untouched</th></tr></thead>
+          <tbody>
+            <tr><td>JPEG</td><td>APP11 segments with a JUMBF "c2pa" box</td><td>Those APP11 segments only</td><td>Scan data, EXIF, colour profile, dimensions</td></tr>
+            <tr><td>PNG</td><td>caBX chunk; sometimes XMP text chunks</td><td>caBX and C2PA-bearing text chunks</td><td>IHDR, PLTE, IDAT image data, dimensions</td></tr>
+          </tbody>
+        </table></div>
+        <p>Because the manifest is container data rather than image data, removing it is a structural edit, not a re-encode. There is no quality slider and no generation loss: the decoded pixels before and after are identical, which the before/after report demonstrates with the decoded dimensions and the byte counts.</p>
+      </section>
+      <section class="webp-guide" aria-labelledby="privacy-title">
+        <div class="section-head"><p class="eyebrow">Privacy &amp; appropriate use</p><h2 id="privacy-title">Your file never leaves this tab — and the choice stays yours</h2></div>
+        <p>Everything on this page runs locally. The file is read into memory in your browser, the byte structure is parsed and edited there, and the download is generated from that same memory. No image, manifest, or filename is transmitted anywhere; you can confirm it in your browser's network panel while the tool runs. That matters doubly here, because the very data being inspected — provenance records — can itself be sensitive.</p>
+        <p>A word on appropriate use: this is a metadata management tool for images you own. People legitimately strip Content Credentials from their own AI-generated artwork before publishing, from camera files whose provenance record they do not want to distribute, or from assets being prepared for systems that reject unknown metadata blocks. Provenance information also serves a real purpose in journalism and evidence chains, so only remove it from files you created or have the rights to modify — and if a platform or client requires Content Credentials, keep the original.</p>
+        <p>Removing a manifest does not alter the image content, and it does not make an AI-generated image undetectable by other means — detectors that analyse pixels are unaffected either way. What it does is exactly what the report says: the embedded C2PA blocks are gone, verified by re-scanning the output. If you also want EXIF and camera metadata gone, re-encoding through our <a href="./png-to-jpg.html">PNG to JPG converter</a> or <a href="./webp-to-png.html">WebP converter</a> produces metadata-free output as a side effect; for format questions, the <a href="./image-formats-compared.html">image formats guide</a> explains what each container stores.</p>
+      </section>
+      <section class="webp-faq" aria-labelledby="faq-title">
+        <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-title">C2PA removal FAQ</h2></div>
+        <details><summary>What is C2PA?</summary><p>C2PA is the Coalition for Content Provenance and Authenticity standard behind Content Credentials: a signed manifest embedded in a media file that records where the file came from and what edits it went through. Cameras, AI generators, and editing apps increasingly attach it.</p></details>
+        <details><summary>Does removing C2PA change my image?</summary><p>No. The manifest lives in container blocks — APP11 segments in JPEG, caBX chunks in PNG — separate from the compressed pixel data. This tool deletes only those blocks and copies everything else byte-for-byte, so dimensions, pixels, and quality are identical.</p></details>
+        <details><summary>Are my images uploaded?</summary><p>No. Detection, removal, and verification all run on the file bytes inside this browser tab. Your image is never transmitted to a server.</p></details>
+        <details><summary>How do I know the removal worked?</summary><p>The tool re-scans the cleaned output for C2PA blocks and decodes it to confirm the dimensions are unchanged. The comparison table shows the before and after measurements from the actual bytes.</p></details>
+        <details><summary>What if my file has no C2PA data?</summary><p>The report says so plainly, and the download is the file unchanged. Many older files and most screenshots carry no manifest at all.</p></details>
+        <details><summary>Why JPEG and PNG only?</summary><p>Those are the two containers whose C2PA embedding this tool parses and verifies byte-by-byte. WebP, AVIF, and video formats store manifests differently; rather than guess, the tool declines them and says so.</p></details>
+      </section>
+      <section class="webp-steps" aria-labelledby="steps-title"><div class="section-head"><p class="eyebrow">Step by step</p><h2 id="steps-title">Remove Content Credentials in three steps</h2></div><ol><li><strong>Choose a JPG or PNG</strong>Drop the file or paste it — detection reads the real byte structure, never the filename.</li><li><strong>Read the verdict</strong>The report names every C2PA block found, its size, and its offset in the file.</li><li><strong>Download the cleaned file</strong>The output has been re-scanned and decoded at the same dimensions before the button appears.</li></ol></section>
+      <section class="webp-related" aria-labelledby="related-title"><div class="section-head"><p class="eyebrow">Related tools</p><h2 id="related-title">Continue with a focused task</h2></div><div class="related-tools"><a href="./png-to-jpg.html"><span>Convert</span><strong>PNG to JPG</strong><small>Re-encoding also drops EXIF and other metadata.</small></a><a href="./webp-to-png.html"><span>Convert</span><strong>WebP to PNG</strong><small>Lossless output with transparency preserved.</small></a><a href="./image-formats-compared.html"><span>Guide</span><strong>Choosing an image format</strong><small>What each container stores besides pixels.</small></a></div></section>
+      <section class="guide-cta-band">
+        <h2>Ready to check a file?</h2>
+        <p>Detect and remove C2PA Content Credentials locally — measured, verified, and free.</p>
+        <a class="primary-button" href="#tool">Open the C2PA remover</a>
+        <div class="guide-related"><strong>Keep reading</strong><a href="./image-formats-compared.html">Choosing an image format</a><a href="./png-file-size.html">Why PNG files get large</a><a href="./alpha-transparency-guide.html">Alpha and transparency</a><a href="./editorial-standards.html">Editorial standards</a></div>
+      </section>
+</main>
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
+    </div>
+    <div class="footer-col">
+      <strong>Tools</strong>
+      <a href="./#tool">WebP to PNG &amp; JPG converter</a>
+      <a href="./png-to-jpg.html">PNG to JPG</a>
+      <a href="./png-to-webp.html">PNG to WebP</a>
+      <a href="./png-white-background.html">Add a white background</a>
+      <a href="./how-to-make-png-background-transparent.html">Make a PNG background transparent</a>
+      <a href="./convert-multiple-webp-to-png.html">Batch WebP conversion</a>
+      <a href="./remove-c2pa.html" aria-current="page">Remove C2PA Content Credentials</a>
+    </div>
+    <div class="footer-col">
+      <strong>Guides</strong>
+      <a href="./guides.html">All guides</a>
+      <a href="./benchmark-2026.html">Format benchmark (measured)</a>
+      <a href="./png-compression-guide.html">How PNG compression works</a>
+      <a href="./alpha-transparency-guide.html">Alpha and transparency</a>
+      <a href="./image-formats-compared.html">Choosing an image format</a>
+    </div>
+    <div class="footer-col">
+      <strong>Reference</strong>
+      <a href="./webp-vs-png.html">WebP vs PNG</a>
+      <a href="./what-is-png.html">What is PNG</a>
+      <a href="./png-file-size.html">Why PNG files get large</a>
+      <a href="./png-output-testing.html">PNG output testing method</a>
+    </div>
+    <div class="footer-col">
+      <strong>Site</strong>
+      <a href="./about.html">About &amp; how we test</a>
+      <a href="./editorial-standards.html">Editorial standards</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 PNGToolbox. All rights reserved.</span>
+    <span>All processing happens locally in your browser.</span>
+  </div>
+</footer>
+    <script type="module" src="./src/c2pa-tool.ts"></script>
+  </body>
+</html>
