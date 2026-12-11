@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <title>How PNG compression works: why some PNGs are 18x bigger | PNGToolbox</title>
+    <title>PNG Compression: Why Some PNGs Are 18x Bigger | PNGToolbox</title>
     <meta name="description" content="PNG is filters plus DEFLATE over raw pixels. The two-stage pipeline, the colour-type matrix that fixes your file size, and what to do when a PNG is huge." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.pngtoolbox.com/png-compression-guide.html" />
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/png-compression-guide.html" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PNGToolbox" />
-    <meta property="og:title" content="How PNG compression works: why some PNGs are 18x bigger" />
+    <meta property="og:title" content="PNG Compression: Why Some PNGs Are 18x Bigger" />
     <meta property="og:description" content="PNG is filters plus DEFLATE wrapped around raw pixels. Here is the two-stage pipeline, the colour-type matrix that fixes your file size, and what to do when a PNG is huge." />
     <meta property="og:url" content="https://www.pngtoolbox.com/png-compression-guide.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "How PNG compression works: why some PNGs are 18x bigger", "description": "PNG is filters plus DEFLATE wrapped around raw pixels. Here is the two-stage pipeline, the colour-type matrix that fixes your file size, and what to do when a PNG is huge.", "url": "https://www.pngtoolbox.com/png-compression-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG Compression: Why Some PNGs Are 18x Bigger", "description": "PNG is filters plus DEFLATE wrapped around raw pixels. Here is the two-stage pipeline, the colour-type matrix that fixes your file size, and what to do when a PNG is huge.", "url": "https://www.pngtoolbox.com/png-compression-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pngtoolbox.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.pngtoolbox.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Compression", "item": "https://www.pngtoolbox.com/png-compression-guide.html"}]}
@@ -45,7 +45,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -66,7 +66,7 @@
 <div class="keyfacts"><h2>At a glance</h2><ul><li>PNG is lossless: filters and DEFLATE rearrange bytes, they never discard pixels, and there is no quality setting anywhere in the format.</li><li>Encoding runs in two stages per scanline — one of five filter types, then DEFLATE inside a zlib stream with a window of at most 32,768 bytes.</li><li>Colour type and bit depth fix the raw data before compression begins: 4 bytes per pixel for truecolour with alpha, 3 for truecolour, 1 for an 8-bit palette image, and one bit per pixel for bilevel greyscale.</li><li>In our conversion benchmark the same 1600x1200 photo measured 1106.8 KB as PNG against 60.7 KB as the WebP it was decoded from: 18.2x.</li><li>A smooth gradient is PNG's worst case — 9.3 KB as WebP, 136.9 KB as PNG (14.7x) — because a lossy codec can write "this trends downward" and a lossless one cannot.</li><li>Flat shapes and few colours are PNG's best case: a 1200x1200 flat illustration came out at 190.2 KB, and an 800x800 logo including its alpha channel at 70.3 KB.</li></ul></div>
 <h2 id="file-size-is-decided-before-compression-starts">File size is decided before compression starts</h2>
 <figure>
-<img src="./assets/chart-format-sizes.svg" width="760" height="340" alt="Bar chart comparing measured PNG, JPG, and WebP output sizes across six test images" />
+<img src="./assets/chart-format-sizes.svg" width="760" height="340" alt="Bar chart of measured PNG, JPG, and WebP sizes across six images: lossless PNG output runs 7.3x to 18.2x the WebP source on this corpus" />
 <figcaption>The same pixels, three encoders: PNG's lossless output is 7.3×–18.2× the WebP source across our corpus, because the raw byte count is fixed before DEFLATE ever runs.</figcaption>
 </figure>
 <p>PNG makes one promise no lossy format can make: what you decode is what was encoded. The specification lists "losslessness: filtering and compression should preserve all information" among its design goals, and the format carries no quality parameter at all. There is no "close enough" in a PNG, which is why the same picture can be 60 KB in one converted file and 1,106 KB in another.</p>
@@ -335,7 +335,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

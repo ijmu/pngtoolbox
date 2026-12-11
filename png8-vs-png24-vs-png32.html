@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f2" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-    <title>PNG-8 vs PNG-24 vs PNG-32 — Measured, With Real Numbers | PNGToolbox</title>
+    <title>PNG-8 vs PNG-24 vs PNG-32: Measured Numbers | PNGToolbox</title>
     <meta name="description" content="PNG-8, PNG-24, and PNG-32 without jargon: what the terms mean, measured size differences on our corpus, and which export your logo, screenshot, or photo needs." />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PNGToolbox" />
-    <meta property="og:title" content="PNG-8 vs PNG-24 vs PNG-32 — Measured, With Real Numbers" />
+    <meta property="og:title" content="PNG-8 vs PNG-24 vs PNG-32: Measured Numbers" />
     <meta property="og:description" content="What PNG-8, PNG-24 and PNG-32 really mean, measured on our test corpus — including the image type where PNG-8 is 40% larger than PNG-24." />
     <meta property="og:url" content="https://www.pngtoolbox.com/png8-vs-png24-vs-png32.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG-8 vs PNG-24 vs PNG-32 — Measured, With Real Numbers", "description": "PNG-8, PNG-24 and PNG-32 explained without jargon: what the terms really mean, measured size differences on our test corpus, and which one your image should be.", "url": "https://www.pngtoolbox.com/png8-vs-png24-vs-png32.html", "inLanguage": "en", "datePublished": "2026-11-07", "dateModified": "2026-11-07", "author": {"@type": "Organization", "name": "PNGToolbox Editorial", "url": "https://www.pngtoolbox.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG-8 vs PNG-24 vs PNG-32: Measured Numbers", "description": "PNG-8, PNG-24 and PNG-32 explained without jargon: what the terms really mean, measured size differences on our test corpus, and which one your image should be.", "url": "https://www.pngtoolbox.com/png8-vs-png24-vs-png32.html", "inLanguage": "en", "datePublished": "2026-11-07", "dateModified": "2026-11-07", "author": {"@type": "Organization", "name": "PNGToolbox Editorial", "url": "https://www.pngtoolbox.com/editorial-standards.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PNG-32 an official format?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a colloquial name for PNG color type 6 (truecolor RGB plus 8-bit alpha). The PNG specification itself never uses the term PNG-32; the label comes from export dialogs in 2000s-era design software."}}, {"@type": "Question", "name": "Does PNG-8 support transparency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Indexed PNGs can assign an alpha value, including full 8-bit alpha, to each palette entry. Hard-edged transparency always works; soft edges work as long as the anti-aliased edge shades fit within the palette."}}, {"@type": "Question", "name": "Why is my PNG-8 bigger than my JPEG?", "acceptedAnswer": {"@type": "Answer", "text": "Different jobs. JPEG is a lossy photographic codec; PNG-8 is a lossless indexed format. For photographs, JPEG wins on size at equal visual quality — on our corpus, a 256-color PNG-8 of the test photograph was 3.6 times the size of a JPEG encoded from the same source at quality 85."}}, {"@type": "Question", "name": "Can I convert back from PNG-8 to PNG-24 and recover the lost colors?", "acceptedAnswer": {"@type": "Answer", "text": "No. Palette reduction discards the original channel data. Converting upward only inflates the file; the colors are gone. Keep the original."}}, {"@type": "Question", "name": "What palette size should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Start at 256, check the preview, then walk down (128, 64, 32) while the preview still looks clean. Flat logos often survive at 8 to 16 colors, which shrinks them further."}}], "dateModified": "2026-11-07", "datePublished": "2026-11-07"}
@@ -47,7 +47,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -131,7 +131,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
-    <title>Batch WebP to PNG Converter Online — Free ZIP, No Upload | PNGToolbox</title>
+    <title>Batch WebP to PNG Converter Online, Free ZIP | PNGToolbox</title>
     <meta
       name="description"
       content="Convert a whole batch of WebP files to PNG in your browser: one queue, per-file measured sizes, and a single ZIP download. No upload, no account."
@@ -49,7 +49,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -151,7 +151,7 @@
         </div>
         <p>The practical rule for batches: convert graphics, screenshots, and anything with transparency to PNG; convert photographic batches to JPG at quality 80–85, where our measurements show file size dropping by roughly two-thirds against PNG with no visible loss at normal viewing sizes. The converter's per-file report shows the exact byte count of every output before you download, so you can spot the one file that ballooned instead of discovering it at the upload form. Full data and reproduction scripts: <a href="./benchmark-2026.html">format benchmark</a>.</p>
         <figure>
-          <img src="./assets/diagram-batch-flow.svg" width="760" height="210" alt="Diagram of batch conversion: a file queue is converted and measured one file at a time, producing a per-file report and a single ZIP download" />
+          <img src="./assets/diagram-batch-flow.svg" width="760" height="210" alt="Diagram of batch conversion processing files one at a time into a per-file report and one ZIP: files are measured individually, never held all at once" />
           <figcaption>Files are processed sequentially and measured individually; the ZIP is assembled from the finished outputs.</figcaption>
         </figure>
       </section>
@@ -192,7 +192,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

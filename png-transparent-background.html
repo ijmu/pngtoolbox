@@ -47,7 +47,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -58,11 +58,11 @@
       <p>A PNG transparent background stores opacity for individual pixels. Unlike a white background, transparent areas reveal whatever page, slide, thumbnail, or design sits behind the image.</p>
       <div class="transparency-evidence" aria-label="Transparency diagrams">
         <figure>
-          <img src="./assets/transparent-vs-white.svg" width="1200" height="720" alt="Comparison showing a visible white rectangle and a transparent object over a checkerboard" />
+          <img src="./assets/transparent-vs-white.svg" width="1200" height="720" alt="Comparison of a visible white rectangle vs a transparent object over a checkerboard: white is visible pixels, transparency lets the next layer show through" />
           <figcaption>A white background contains visible pixels. A transparent background contains pixels whose opacity allows the next layer to show through.</figcaption>
         </figure>
         <figure>
-          <img src="./assets/alpha-opacity-scale.svg" width="1200" height="720" alt="Five green circles showing opacity levels from 100 percent to zero" />
+          <img src="./assets/alpha-opacity-scale.svg" width="1200" height="720" alt="Five green circles showing opacity from 100 percent to zero: partially transparent edge pixels help curves and shadows blend into a new background" />
           <figcaption>PNG alpha is a scale. Partially transparent edge pixels help curves, shadows, and antialiasing blend into a new background.</figcaption>
         </figure>
       </div>
@@ -87,7 +87,7 @@
         <p>Transparency claims are easy to make and worth verifying, so our benchmark corpus includes two alpha test images with known transparent-pixel counts. The product cutout (1400×1400) contains 1,056,057 fully transparent pixels, 53.9% of the frame; the logo (800×800) contains 229,211, or 35.8%. Encoded as PNG, both files preserved 100% of their alpha-0 pixels — the output alpha channel matched the source pixel for pixel. The same images encoded as JPG q85 lost the alpha channel entirely, as JPEG has no place to store it: the cutout's transparent area became white (82.8 KB) and the logo's became white (31.1 KB).</p>
         <p>Size is the other half of the story. The cutout's PNG measured 401.5 KB against 25.0 KB for its WebP source (16.1×), and the logo's PNG measured 70.3 KB against 7.9 KB (8.9×). Transparent regions compress well in PNG — long runs of identical transparent pixels cost almost nothing — but the subject's photographic detail still pays the full lossless price. That is why a transparent PNG of a photograph is large, while a transparent PNG of a flat logo is not: in the same study, flat art measured 190.2 KB as PNG, and its WebP source was 24.7 KB. When a marketplace or slide deck needs the cutout, PNG's cost buys exact alpha; when the destination flattens onto white anyway, converting to JPG first is smaller and visually identical. Method and raw data: <a href="./benchmark-2026.html">format benchmark</a>.</p>
         <figure>
-          <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram showing a subject on a solid background, the same subject with transparent background over a checkerboard, and the cutout on a dark backdrop" />
+          <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram of a subject on solid background, transparent over a checkerboard, and on a dark backdrop: the checkerboard marks alpha-0 pixels a white background would hide" />
           <figcaption>The checkerboard marks alpha-0 pixels. A white background would stay a white rectangle on the dark backdrop; transparency does not.</figcaption>
         </figure>
       </section>
@@ -130,7 +130,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <title>Alpha channels, mattes and ugly edges: fixing PNG transparency | PNGToolbox</title>
+    <title>PNG Transparency: Alpha, Mattes and Ugly Edges | PNGToolbox</title>
     <meta name="description" content="How PNG stores transparency, why straight alpha beats premultiplied for editing, and where the white fringe on a cutout comes from — with checks that catch it." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.pngtoolbox.com/alpha-transparency-guide.html" />
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://www.pngtoolbox.com/alpha-transparency-guide.html" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PNGToolbox" />
-    <meta property="og:title" content="Alpha channels, mattes and ugly edges: fixing PNG transparency" />
+    <meta property="og:title" content="PNG Transparency: Alpha, Mattes and Ugly Edges" />
     <meta property="og:description" content="How PNG stores transparency, why straight alpha beats premultiplied for editing, and where the white fringe on a cutout really comes from — with checks that catch it." />
     <meta property="og:url" content="https://www.pngtoolbox.com/alpha-transparency-guide.html" />
     <meta property="og:image" content="https://www.pngtoolbox.com/og-image.png" />
@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="./identity-png.css" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "Article", "headline": "Alpha channels, mattes and ugly edges: fixing PNG transparency", "description": "How PNG stores transparency, why straight alpha beats premultiplied for editing, and where the white fringe on a cutout really comes from \u2014 with checks that catch it.", "url": "https://www.pngtoolbox.com/alpha-transparency-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
+      {"@context": "https://schema.org", "@type": "Article", "headline": "PNG Transparency: Alpha, Mattes and Ugly Edges", "description": "How PNG stores transparency, why straight alpha beats premultiplied for editing, and where the white fringe on a cutout really comes from \u2014 with checks that catch it.", "url": "https://www.pngtoolbox.com/alpha-transparency-guide.html", "inLanguage": "en", "datePublished": "2026-10-22", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "PNGToolbox Editorial Team", "url": "https://www.pngtoolbox.com/about.html"}, "publisher": {"@type": "Organization", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}, "isPartOf": {"@type": "WebSite", "name": "PNGToolbox", "url": "https://www.pngtoolbox.com/"}}
     </script>
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.pngtoolbox.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.pngtoolbox.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Transparency", "item": "https://www.pngtoolbox.com/alpha-transparency-guide.html"}]}
@@ -45,7 +45,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -66,7 +66,7 @@
 <div class="keyfacts"><h2>At a glance</h2><ul><li>Alpha is a separate, unassociated channel: zero means fully transparent, the maximum sample value means fully opaque, and PNG deliberately does not premultiply it.</li><li>Colour types 4 and 6 carry a real alpha channel; colour types 0, 2 and 3 use a <code>tRNS</code> chunk for one transparent colour or a per-palette alpha table.</li><li>Compositing is <code>alpha x foreground + (1 - alpha) x background</code>, computed on intensity samples rather than gamma-encoded ones. PNG defines the foreground and the mask, never the background.</li><li>Converting a transparent image to JPG does not hide the transparency: our test put transparent pixels 0.12 to 0.36 levels from pure white on average, which reads as a hard edge.</li><li>Halos are a colour problem, not an alpha problem. The semi-transparent pixels around a cutout still carry the background they were matted against.</li><li>Alpha is 8 or 16 bits and always shares the sample depth of the colour channels in the same image.</li></ul></div>
 <h2 id="what-an-alpha-channel-actually-stores">What an alpha channel actually stores</h2>
 <figure>
-<img src="./assets/alpha-opacity-scale.svg" width="1200" height="720" alt="Five circles showing alpha opacity levels from fully opaque to fully transparent" />
+<img src="./assets/alpha-opacity-scale.svg" width="1200" height="720" alt="Five circles showing alpha opacity from fully opaque to fully transparent: alpha is a per-pixel scale, and intermediate values make soft edges composite cleanly" />
 <figcaption>Alpha is a per-pixel scale, not a switch: intermediate values are what make soft edges and shadows composite cleanly.</figcaption>
 </figure>
 <p>An alpha channel is a coverage value, not a colour. In an 8-bit PNG it holds 0 to 255; in a 16-bit PNG, 0 to 65535. "An alpha value of zero represents full transparency, and a value of 2^sampledepth - 1 represents full opacity", with everything between meaning partially transparent — pixels that get blended with whatever is behind them.</p>
@@ -122,7 +122,7 @@
 <p>If you cannot tell which convention a tool uses, run one test. Fill a canvas with pure red, draw a soft-edged white shape, save as PNG, and sample a pixel on the edge: high stored red with low alpha means straight alpha; red falling in proportion to alpha means premultiplied.</p>
 <h2 id="the-matte-problem-where-white-fringes-come-from">The matte problem: where white fringes come from</h2>
 <figure>
-<img src="./assets/diagram-matte.svg" width="760" height="220" alt="Diagram showing a transparent image flattened onto white, black, and custom matte colors" />
+<img src="./assets/diagram-matte.svg" width="760" height="220" alt="Diagram of a transparent image flattened onto white, black, and custom mattes: a white matte on a dark page is what reads as a fringe" />
 <figcaption>Flattening composites semi-transparent pixels against the matte. A white matte on a dark page is what reads as a fringe.</figcaption>
 </figure>
 <p>Every image without an alpha channel has to be flattened onto something. JPG is that case by definition — it has no alpha channel at all — so exporting a transparent PNG to JPG must pick a background colour, and white is the usual default. Our benchmark measured what that costs: for both transparent test images, the transparent pixels came out of the JPG encode "0.12 to 0.36 levels away from pure white on average". On a white page that is invisible. On anything else it is a pale rectangle with a hard edge exactly where the alpha ended.</p>
@@ -157,7 +157,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -54,7 +54,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -92,7 +92,7 @@
         <p>Do not confuse WebP with HEIC. Photos your iPhone camera takes are HEIC, a different format that this converter does not accept; iOS converts HEIC to JPG automatically when sharing to most apps, so camera photos rarely need help. The files that need this page are the .webp ones arriving from websites and Android senders. A quick check: in Files, long-press the file and choose Get Info — if the extension is .webp, you are in the right place; if it is .heic, share it from Photos instead and iOS handles the conversion.</p>
         <p>Measured sizes from our benchmark corpus, for planning around upload caps: a 1920×1000 photo is 54.5 KB as WebP, 140.3 KB as JPG q85, and 1,106.8 KB as PNG. A screenshot behaves differently — 157.7 KB WebP becomes 1,157.2 KB PNG but stays visually identical, which is why screenshots and documents should travel as PNG while photos travel as JPG. The converter measures each output before download, so the choice is made with real numbers on screen.</p>
         <figure>
-          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four conversion steps running locally in Safari: decode, draw, encode, measure" />
+          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps in Safari (decode, draw, encode, measure): only WebP encode is unavailable on iOS, and the tool labels that fallback" />
           <figcaption>Conversion runs inside the Safari tab; only the WebP-encode step is unavailable on iOS, and the tool labels that fallback honestly.</figcaption>
         </figure>
       </section>
@@ -128,7 +128,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -51,7 +51,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -144,7 +144,7 @@
             <p>Tolerance is a colour-distance budget around the sampled background colour. Studio product photos on seamless white usually clear at tolerance 20–40. Phone photos of the same setup need more, because the "white" background is really a gradient of off-whites with JPEG noise: 60–100 is typical, and sampling the darkest corner rather than the brightest centre gives the flood fill a better starting point. Scanned logos and flat graphics are the opposite case — the background is one exact colour, so tolerance 5–15 removes it without touching antialiased letter edges.</p>
             <p>Feathering trades edge sharpness for blend quality. A feather of 10–25 hides the pale halo that appears when a cutout made on white is placed on a dark page, because the semi-transparent rim pixels carry a mix of subject and background colour. Push feather too far on fine detail — text, jewellery, mesh — and the detail itself turns translucent. The reliable sequence is: sample, edge-connected mode, raise tolerance until the background clears, then add feather only until the halo disappears on a dark preview. The checkerboard preview exists for exactly this check: if the edge looks clean on both the checkerboard and the original view, it will survive most backdrops.</p>
             <figure>
-              <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram showing a subject on a solid background, the same subject with a transparent background over a checkerboard, and the cutout placed on a dark backdrop" />
+              <img src="./assets/diagram-alpha-checker.svg" width="760" height="240" alt="Diagram of a subject on solid background, transparent over a checkerboard, and on a dark backdrop: partial-alpha edge pixels blend instead of fringing" />
               <figcaption>Transparent pixels reveal whatever sits behind the image; partial-alpha edge pixels blend instead of fringing.</figcaption>
             </figure>
           </section>
@@ -193,7 +193,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -47,7 +47,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -74,7 +74,7 @@
       <section>
         <h2>How transparency is measured</h2>
         <figure>
-          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the measured conversion pipeline: decode, draw, encode, then measure the produced file" />
+          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the measured conversion pipeline (decode, draw, encode, measure): measurements come from the encoded output, never estimated from settings" />
           <figcaption>Measurements are taken from the encoded output at the final step, never estimated from settings.</figcaption>
         </figure>
         <p>The background tool creates an RGBA pixel buffer from the selected image. After applying the selected mode, tolerance, and feathering, it counts pixels whose alpha value is zero and divides that count by the total number of pixels. The percentage shown above the preview therefore includes both transparency created by the tool and fully transparent pixels already present in the source.</p>
@@ -117,7 +117,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

@@ -54,7 +54,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -92,7 +92,7 @@
         <p>Third, re-encoding support. Chrome on Android can both decode and encode WebP through canvas, so all three outputs (PNG, JPG, WebP) work on this page. That matters when the destination is another Android app: converting WebP to WebP at a smaller size or lower quality is a valid move for chat apps with attachment caps. WhatsApp and Telegram recompress photos they send as images, but they pass documents through untouched — send the converted file as a document when the receiving side needs exact pixels, for example a logo or a screenshot with small text.</p>
         <p>Size expectations, measured on our benchmark corpus: a 1920×1000 photo saved from the web as WebP (54.5 KB in our test) becomes 1,106.8 KB as PNG or 140.3 KB as JPG q85. On a phone with a 2 MB upload cap, the JPG route fits roughly fourteen such photos per upload where PNG fits one. The converter shows each output's real byte count before download, so you can choose per file instead of guessing.</p>
         <figure>
-          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four conversion steps running locally in the browser: decode, draw, encode, measure" />
+          <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps in Android Chrome (decode, draw, encode, measure): the whole pipeline runs in the tab with no upload" />
           <figcaption>On Android the whole pipeline runs in the Chrome tab — no upload, no server queue.</figcaption>
         </figure>
       </section>
@@ -128,7 +128,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">

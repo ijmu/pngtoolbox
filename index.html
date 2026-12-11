@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.classList.add(d?"dark":"light");window.__setTheme=function(x){r.classList.remove("dark","light");r.classList.add(x);try{localStorage.setItem("theme",x)}catch(e){};var b=document.querySelectorAll(".theme-toggle");for(var i=0;i<b.length;i++)b[i].textContent=x==="dark"?"\u2600\uFE0F":"\uD83C\uDF19";};window.__setTheme(d?"dark":"light");}catch(e){}})();</script>
-    <title>WebP to PNG &amp; JPG Converter Online — Free, No Upload | PNGToolbox</title>
+    <title>WebP to PNG and JPG Converter Online, Free | PNGToolbox</title>
     <meta
       name="description"
       content="Convert WebP to PNG, JPG, or WebP free in your browser — batch ZIP download, resizing, adjustable quality, transparency preserved. No upload, no account."
@@ -60,7 +60,7 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <nav aria-label="Primary navigation"><a href="./#tool">Converter</a><a href="./guides.html">Guides</a><a href="./benchmark-2026.html">Benchmark</a><a href="./about.html">About</a></nav>
       <button class="theme-toggle" type="button" onclick="__setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" aria-label="Toggle dark mode">🌙</button>
     </header>
@@ -185,7 +185,7 @@
           <p>Most online converters upload your file to a server, convert it there, and send it back. PNGToolbox takes the opposite route: the converter on this page is a small program that runs entirely inside your browser tab. When you choose a WebP file, the browser's own image decoder reads the real pixels and dimensions — the filename is never trusted as evidence. The image is drawn onto a canvas at the size you requested (or its original size), encoded as PNG, JPG, or WebP, and the resulting file is measured byte for byte. The size in the report is the size of the actual file you download, not an estimate.</p>
           <p>That design has three practical consequences. First, privacy: there is no upload step, so product photos, screenshots, and documents never leave your device, and the tools keep working on a plane or a restricted network once the page has loaded. Second, honesty: because every output is measured after encoding, you see exactly what a conversion costs — including the cases where PNG output is several times larger than the WebP you started with. Third, limits are your device's limits: batches are processed one file at a time so memory stays flat, each input may be up to 20 MB and 12,000 pixels on an edge, and very large queues simply take longer on low-memory phones.</p>
           <figure>
-            <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps: decode the WebP, draw it to a canvas, encode the output format, and measure the resulting bytes" />
+            <img src="./assets/diagram-pipeline.svg" width="760" height="190" alt="Diagram of the four local conversion steps (decode, draw, encode, measure): all four run locally in this browser tab" />
             <figcaption>Decode, draw, encode, measure — all four steps run locally in this tab.</figcaption>
           </figure>
           <p>The same local pipeline powers every tool on the site: <a href="./png-to-jpg.html">PNG to JPG</a> with a chosen matte colour, <a href="./png-to-webp.html">PNG to WebP</a> for web delivery, <a href="./png-white-background.html">white-background flattening</a> for marketplace listings, and the <a href="./how-to-make-png-background-transparent.html">solid-background remover</a> that turns white product photos into transparent PNGs. Each tool reports its own measured result — output dimensions, output bytes, and for the background tools the share of pixels that became fully transparent — so you can verify the file before it goes anywhere important. Converting on a phone instead? The <a href="./convert-webp-iphone.html">iPhone guide</a> and <a href="./convert-webp-android.html">Android guide</a> cover what the built-in tools can do and where this converter takes over.</p>
@@ -197,7 +197,7 @@
           <div class="section-head compact-head"><p class="eyebrow">Measured, not promised</p><h2 id="measured-title">What conversion actually costs</h2></div>
           <p>We publish the measurements behind our advice. In October 2026 we encoded a six-image corpus — a photo, a screenshot, a logo, flat art, a product cutout, and a gradient — as PNG, JPG (quality 85), and WebP (quality 80), and recorded every output size. The pattern is consistent: PNG is the compatibility and transparency choice, and it is rarely the small one. The photo grew from 54.5 KB as WebP to 1,106.8 KB as PNG (18.2× the WebP source), while JPG at quality 85 landed at 140.3 KB. The product cutout is the opposite lesson: PNG kept all 1,056,057 transparent pixels exactly, which JPG cannot do at any quality.</p>
           <figure>
-            <img src="./assets/chart-format-sizes.svg" width="760" height="340" alt="Bar chart of measured output sizes for six test images encoded as PNG, JPG quality 85, and WebP quality 80" />
+            <img src="./assets/chart-format-sizes.svg" width="760" height="340" alt="Bar chart of measured PNG, JPG quality 85, and WebP quality 80 sizes for six test images from the 22 October 2026 benchmark corpus" />
             <figcaption>Measured output sizes from our benchmark corpus (22 October 2026). Full data, CSVs, and reproduction scripts are on the <a href="./benchmark-2026.html">benchmark page</a>.</figcaption>
           </figure>
           <p>Two rules follow from the data. Convert to PNG when the file carries text, line art, screenshots, or transparency — the lossless cost buys exact pixels and universal compatibility. Convert to JPG when the batch is photographic and a destination enforces a size limit; quality 80–85 is the band where our SSIM measurements flatten (0.889 at q80, 0.892 at q85, 0.893 at q90 on the photo), so bytes spent above it buy almost nothing the eye can see. The guides below go deeper: <a href="./png-compression-guide.html">how PNG compression works</a>, <a href="./webp-vs-png.html">WebP vs PNG</a>, and <a href="./alpha-transparency-guide.html">alpha channels and edge halos</a>.</p>
@@ -221,9 +221,9 @@
       <h2 id="latest-title">Latest pages</h2>
       <ul class="latest-pages">
         <li><a href="./remove-c2pa.html">Remove C2PA from JPG &amp; PNG</a> <time datetime="2026-12-11">2026-12-11</time></li>
-        <li><a href="./alpha-transparency-guide.html">Alpha channels, mattes and ugly edges: fixing PNG transparency</a> <time datetime="2026-12-09">2026-12-09</time></li>
-        <li><a href="./benchmark-2026.html">WebP to PNG size benchmark 2026: measured on 6 image types</a> <time datetime="2026-12-09">2026-12-09</time></li>
-        <li><a href="./convert-multiple-webp-to-png.html">Batch WebP to PNG Converter Online</a> <time datetime="2026-12-09">2026-12-09</time></li>
+        <li><a href="./alpha-transparency-guide.html">PNG Transparency: Alpha, Mattes and Ugly Edges</a> <time datetime="2026-12-09">2026-12-09</time></li>
+        <li><a href="./benchmark-2026.html">WebP to PNG Benchmark 2026: 6 Types Measured</a> <time datetime="2026-12-09">2026-12-09</time></li>
+        <li><a href="./convert-multiple-webp-to-png.html">Batch WebP to PNG Converter Online, Free ZIP</a> <time datetime="2026-12-09">2026-12-09</time></li>
         <li><a href="./convert-webp-android.html">Convert WebP to PNG on Android</a> <time datetime="2026-12-09">2026-12-09</time></li>
         <li><a href="./convert-webp-iphone.html">Convert WebP to PNG on iPhone</a> <time datetime="2026-12-09">2026-12-09</time></li>
       </ul>
@@ -255,7 +255,7 @@
     <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="" aria-hidden="true" /><span>PNGToolbox</span></a>
+      <a class="brand" href="./" aria-label="PNGToolbox home"><img class="brand-icon" src="./site-icon.svg" width="34" height="34" alt="PNGToolbox logo" /><span>PNGToolbox</span></a>
       <p>PNGToolbox builds browser-based WebP and PNG tools and publishes the measurements behind them.</p>
     </div>
     <div class="footer-col">
